@@ -135,7 +135,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 14 日。分红统计期为 2025 年 12 月 15 日至 2026 年 12 月 14 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-15 17:04</time></span></footer>
+ <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 14 日。分红统计期为 2025 年 12 月 15 日至 2026 年 12 月 14 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-15 17:06</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -198,8 +198,24 @@ const flat=s=>String(s).toUpperCase().replace(/[\s·.（）()_、-]/g,'');
 const universe=JSON.parse(el('fundData').textContent);
 const main=universe,byCode=new Map(universe.map(f=>[f.code,f]));
 const feeders=new Map(universe.filter(f=>f.link).map(f=>[f.link,f]));
-for(const r of universe){
- r.short=shortName(r.name);r.search=flat([r.name,r.short,r.alias,r.code,r.index,r.indexcode,r.code==='161907.OF'?'161907.SZ':''].join(' '));
+
+function indexName(name){
+ const raw=String(name||'').trim();
+ const suffix=/[\s\-_/·—]*(?:[（(]\s*(?:CNY|HKD|CPR|港币)\s*[）)]|(?:CNY|HKD|CPR|港币))$/iu;
+ let label=raw;
+ while(suffix.test(label))label=label.replace(suffix,'').trim();
+ return label||raw;
+}
+const indexGroups=new Map();
+for(const r of main){
+ r.group=indexName(r.index);
+ if(!indexGroups.has(r.group))indexGroups.set(r.group,{count:0,codes:new Set(),names:new Set()});
+ const g=indexGroups.get(r.group);g.count++;g.codes.add(r.indexcode);g.names.add(r.index);
+}
+for(const r of main){
+ const g=indexGroups.get(r.group);
+ r.short=shortName(r.name);
+ r.search=[r.name,r.short,r.alias,r.code,r.group,...g.names,...g.codes,r.code==='161907.OF'?'161907.SZ':''].filter(Boolean).map(flat).join('|');
  r.mate=r.kind==='ETF'?feeders.get(r.code):null;
 }
 const val=(v,p=2)=>v==null?'—':Number(v).toFixed(p),percent=v=>v==null?'—':val(v)+'%',rate=v=>v>0?val(v,1)+'%':'';
@@ -228,7 +244,7 @@ function selected(){
  const kind=el('kind').value,idx=el('ix').value,payout=el('dv').value,full=el('full').checked;
  return main.filter(r=>{
   if(kind&&r.kind!==kind)return false;
-  if(idx&&r.indexcode!==idx)return false;
+  if(idx&&r.group!==idx)return false;
   if(floor&&r[getScope()]<=floor*10000)return false;
   if(full&&r.period!=='满1年')return false;
   if((payout==='paid'&&!r.num)||(payout==='zero'&&r.num)||(payout==='12'&&r.num<12)||(['3','5'].includes(payout)&&r.rate<Number(payout)))return false;
@@ -237,9 +253,10 @@ function selected(){
  }).sort((a,b)=>compare(a,b)||compare(a,b,'m6',-1)||a.code.localeCompare(b.code));
 }
 function indexOptions(){
- const old=el('ix').value,idxs=new Map(main.map(r=>[r.indexcode,r.index]));
- el('ix').innerHTML='<option value="">全部跟踪指数</option>'+Array.from(idxs).sort((a,b)=>a[1].localeCompare(b[1],'zh-Hans-CN')).map(([k,v])=>`<option value="${esc(k)}">${esc(v)} · ${esc(k)}</option>`).join('');
- if(idxs.has(old))el('ix').value=old;
+ const old=el('ix').value;
+ const names=Array.from(indexGroups.keys()).sort((a,b)=>a.localeCompare(b,'zh-Hans-CN',{numeric:true}));
+ el('ix').innerHTML='<option value="">全部跟踪指数</option>'+names.map(k=>`<option value="${esc(k)}">${esc(k)} · ${indexGroups.get(k).count} 只</option>`).join('');
+ if(indexGroups.has(old))el('ix').value=old;
 }
 function namePart(r){
  return `<button class="entity" data-code="${r.code}" title="${esc(r.name)}" aria-label="查看${esc(r.name)} ${r.code}"><strong>${esc(r.short)}</strong><span class="subline">${r.code}<em>${esc(r.kind)}</em>${r.period!=='满1年'?`<b>${r.period==='未满6个月'?'未满半年':'未满一年'}</b>`:''}</span></button>`;
@@ -257,10 +274,10 @@ function cell(r,col){
  return `<td data-col="${k}" class="${cls}${key===k?' selected':''}">${s}</td>`;
 }
 function stats(){
- const ix=new Set(sorted.map(r=>r.indexcode)).size,n=sorted.length,paid=sorted.filter(r=>r.num>0).length;
+ const ix=new Set(sorted.map(r=>r.group)).size,n=sorted.length,paid=sorted.filter(r=>r.num>0).length;
  const five=sorted.filter(r=>r.rate>=5).length,year=sorted.filter(r=>r.period==='满1年').length;
  const etf=sorted.filter(r=>r.kind==='ETF').length,feeder=sorted.filter(r=>r.kind==='联接A').length;
- const a=[[n,'基金数量',`${etf} 只 ETF · ${feeder} 只联接 A`],[ix,'跟踪指数','按 Wind 指数代码去重']];
+ const a=[[n,'基金数量',`${etf} 只 ETF · ${feeder} 只联接 A`],[ix,'跟踪指数组','按名称合并同组基金']];
  a.push([paid,'近一年有分红',`${year} 只已成立满一年`],[five,'分红率 ≥ 5%','按未舍入值统计']);
  el('summary').innerHTML=a.map(([v,k,desc])=>`<div class="stat"><strong>${v}</strong><div><b>${k}</b><small>${desc}</small></div></div>`).join('');
 }
@@ -271,7 +288,9 @@ function render(){
  document.querySelector('.filters').classList.toggle('active',!!(floor||el('full').checked||['kind','ix','dv','q'].some(k=>el(k).value)||getScope()!=='size'));
  nodes('[data-amount]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.amount===floor)));
  el('number').textContent=`${sorted.length} / ${main.length} 只基金`;
- el('tip').textContent='点击简称查看详情。次数按年内统计，分红率按近一年计算。';
+ const chosen=el('ix').value;
+ const group=indexGroups.get(chosen);
+ el('tip').textContent=group?chosen+'　·　'+group.codes.size+' 个指数代码　·　全组 '+group.count+' 只基金':'点击简称查看详情。次数按年内统计，分红率按近一年计算。';
  el('srt').innerHTML=cols.map(([k,s])=>`<option value="${k}">${s}</option>`).join('');
  el('srt').value=key;el('dir').textContent=order===-1?'↓':'↑';
  el('dir').setAttribute('aria-label',order===-1?'当前降序，切换升序':'当前升序，切换降序');
@@ -298,7 +317,7 @@ function details(r){
  const other=counterpart?`<button class="related" data-code="${counterpart.code}">${r.link?'对应 ETF':'联接 A'}　${esc(counterpart.name)}　${counterpart.code}　→</button>`:'';
  const old=r.code==='161907.OF'?'<p>原 161907.SZ 已终止上市，按场外代码 161907.OF 展示。</p>':'';
  show(`<div class="codehead">${esc(r.code)}　·　${r.kind}</div>
- <h2 id="detailtitle">${esc(r.name)}</h2><p>${esc(r.index)}　${esc(r.indexcode)}</p>${old}
+ <h2 id="detailtitle">${esc(r.name)}</h2><p>${esc(r.index)}　${esc(r.indexcode)}</p>${indexGroups.get(r.group).codes.size>1?`<p>同组指数　${esc(r.group)}　·　${indexGroups.get(r.group).codes.size} 个代码</p>`:''}${old}
  ${dist}
  <p>${r.num?`近一年共分红 ${r.num} 次。`:''}${r.period==='满1年'?'':'成立未满一年，分红按实际金额累计，不年化。'}${r.navd==='2026-12-14'?'':'＊ 可得净值日为 '+r.navd+'。'}</p>
  <div class="facts">
@@ -311,7 +330,7 @@ function details(r){
  <h3>复权单位净值涨幅</h3>
  <div class="mini">${['m1','m3','m6','y1','y2'].map((k,i)=>`<div><span>${['1 个月','3 个月','6 个月','1 年','2 年'][i]}</span><b class="${change(r[k])}">${percent(r[k])}</b></div>`).join('')}</div>
  ${other}
- <div class="bottomactions"><button id="same" data-index="${esc(r.indexcode)}" class="secondary">查看同指数基金</button><button type="button" class="primary" data-dismiss>返回表格</button></div>`);
+ <div class="bottomactions"><button id="same" data-index="${esc(r.group)}" class="secondary">查看同指数基金（${indexGroups.get(r.group).count} 只）</button><button type="button" class="primary" data-dismiss>返回表格</button></div>`);
 }
 function methodology(){
  show(`<div class="codehead">Wind　/　2026.12.14</div><h2 id="detailtitle">数据口径</h2>
@@ -323,9 +342,10 @@ function methodology(){
  <p>表内次数从本年初起算，点击基金简称可查看近一年的分红次数和金额。零分红次数和零分红率留空。成立不足一年不做年化。筛选、排序以未舍入值为准。</p>
  <h3>规模与净值</h3>
  <p>份额规模只计所列份额，合计规模汇总同一基金所有份额。按各基金最新公告披露规模严格筛选，ETF 与联接分别计算。超过 5000 万元的分别有 167 只和 182 只。点击基金可查看披露日期。</p>
- <p>净值以 2026-12-14 为截止日，029741.OF 最新已披露净值日为 12 月 11 日，单独以星号标注。涨幅采用 Wind 复权单位净值增长率，横线表示历史不足或不适用。管托费为年管理费率与年托管费率之和。</p>
- <h3>产品配对</h3>
- <p>用 Wind 关联 ETF 代码匹配，并逐对核验跟踪指数代码。93 只 ETF 中有 69 只匹配到联接 A。点击基金简称可查看关联产品。</p>
+ <p>净值以 2026-12-14 为截止日，029741.OF 最新已披露净值日为 12 月 11 日，可在基金详情中核对。涨幅采用 Wind 复权单位净值增长率，横线表示历史不足或不适用。管托费为年管理费率与年托管费率之和。</p>
+ <h3>同指数基金</h3>
+ <p>忽略指数名称末尾的 CNY、HKD、CPR 和港币，以及这些后缀外的括号。名称相同的基金归入同一组，指数代码可以不同。基金数量按产品分别统计，详情保留 Wind 原始名称和指数代码。</p>
+ <p>按 Wind 关联 ETF 代码配对，并核对双方的跟踪指数组。93 只 ETF 中有 69 只匹配到联接 A。点击基金简称可查看关联产品。</p>
  <div class="bottomactions"><button type="button" class="primary" data-dismiss>返回表格</button></div>`);
 }
 let notifyTimer;
