@@ -93,6 +93,7 @@ tbody tr{cursor:pointer}
  .filters .reset{display:none}.filters.active .reset{display:flex;grid-column:1/-1;grid-row:auto;justify-content:center;margin:0;min-height:25px}
 }
 footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated time{font-family:var(--digit)}.filters select:focus-visible{outline:2px solid var(--pine)}
+#inside>h2:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -139,7 +140,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:18</time></span></footer>
+ <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:21</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -353,7 +354,7 @@ function details(r){
  <div class="bottomactions"><button id="same" data-index="${esc(r.group)}" class="secondary">查看同指数基金（${indexGroups.get(r.group).count} 只）</button><button type="button" class="primary" data-dismiss>返回表格</button></div>`);
 }
 function methodology(){
- show(`<div class="codehead">Wind　/　2026.12.18</div><h2 id="detailtitle">数据口径</h2>
+ show(`<h2 id="detailtitle">数据口径</h2>
  <h3>样本范围</h3>
  <p>用 Wind 客户端的基金筛选功能，在境内公募范围内按基金简称、跟踪指数查找红利、股息、高息、分红等相关记录，再核对指数、投资类型和份额。220 只包括 97 只 ETF、69 只联接 A、50 只其他普通指数基金和 4 只指数增强基金。含相关 QDII 和单一份额基金，不重复计入 C、T 等份额。</p>
  <p>表内使用精简名称，点击可核对 Wind 名称、净值日期和每份分红金额。</p>
