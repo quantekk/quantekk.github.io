@@ -61,18 +61,11 @@ dialog{padding:0;border:0;border-radius:15px;width:min(604px,94vw);color:inherit
  .query{grid-column:1/-1;grid-row:1}.query input{width:100%;max-width:none;height:38px;font-size:14px}
  .filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}.scales{grid-row:2;grid-column:1/-1;justify-content:space-between;height:39px}.segs{flex:1;justify-content:space-evenly;gap:0}.segs button{flex:1;padding-inline:3px;height:30px;font-size:12px}.filters select{min-width:0;height:38px;font-size:13px}.scales select{height:35px;padding-left:10px}#ix,#dv{width:100%;max-width:none}.check{font-size:12px;margin:auto;gap:4px;white-space:nowrap;height:36px}.reset{grid-row:5;grid-column:2;display:none}
  .resultbar{padding:9px 10px;gap:7px}.resultbar strong{font-size:13px}.resultbar span{font-size:11px}.sortbox select{height:31px;padding-right:24px;background-position:right 8px center}.sortbox button{height:31px}.sortbox label{display:none}
- .grid{max-height:max(505px,65dvh)}.grid table{font-size:13px;table-layout:fixed;width:100%}.grid .support,thead th:first-child,tbody td:first-child,.grid .mobilehide{display:none}
- td,th{padding-inline:5px}.name{min-width:0;width:auto;white-space:normal;padding-left:10px!important}.grid td.last,.grid th.last{padding-right:8px!important}.grid th:not(.name){width:80px;font-size:11.5px}.grid th.name{font-size:12px}.grid th button{height:40px}.grid .entity strong{font-size:12.5px;overflow-wrap:anywhere}.grid .subline{font-size:11px;gap:4px}.grid .subline em{font-size:10.5px}.grid .subline b{font-size:10px}.grid .subline .note{display:inline}
- .grid th i:not(.current){display:none}
- @media screen{
-  .grid.focus-period th.sort-m6,.grid.focus-period td[data-col="m6"]{display:none}
-  .grid.focus-period th.sorted,.grid.focus-period td.selected{display:table-cell}
- }
- footer{display:block;font-size:11px;line-height:1.6}footer span{display:block}
+ .grid table{font-size:13px}.grid th:not(.name){font-size:11.5px}.grid th.name{font-size:12px}.grid th button{height:40px}.grid .entity strong{font-size:12.5px}.grid .subline{font-size:11px;gap:4px}.grid .subline em{font-size:10.5px}.grid .subline b{font-size:10px}
  .sheet{padding:20px 16px}.sheet h2{font-size:18px;margin-top:8px}.math{padding:10px;gap:5px}.math b{font-size:18px}.math small{font-size:10.5px}.facts{grid-template-columns:1fr;gap:0}.facts div{padding:7px 0}.mini{gap:2px;padding:10px 8px}.mini b{font-size:12px}.mini span{font-size:11px}.close{right:11px;top:10px}.query input:focus{font-size:16px}
 }
-@media(max-width:495px){.actions .secondary{border:0;padding:0 2px;gap:0;font-size:12px;color:var(--pine)}.actions .secondary svg,.actions .primary svg{display:none}.actions .primary{padding-inline:8px;height:30px}.namegroup h1{font-size:20px}.stat{padding-left:5px}.stat b{font-size:10.5px}.stat strong{font-size:22px}.namegroup time{font-size:13px}.actions{margin-left:0}.grid th:not(.name){width:73px}.grid th button{font-size:11px;letter-spacing:-.1px}}
-@media(max-width:375px){.namegroup h1{font-size:18px}.namegroup{gap:7px}.namegroup time{font-size:12px}.wrap{width:calc(100% - 20px)}.stat b{font-size:10px}.actions .primary,.actions .secondary{font-size:11px}.actions{gap:6px}.actions .primary{padding-inline:6px}.segs button{font-size:11px}.grid th:not(.name){width:65px}.grid .entity strong{font-size:12px}.grid table{font-size:12px}.stat strong{font-size:21px}.sortbox{gap:2px}.resultbar{gap:4px;padding:8px}.sortbox select{font-size:11px}.mini b{font-size:11px}.math b{font-size:16px}}
+@media(max-width:495px){.actions .secondary{border:0;padding:0 2px;gap:0;font-size:12px;color:var(--pine)}.actions .secondary svg,.actions .primary svg{display:none}.actions .primary{padding-inline:8px;height:30px}.namegroup h1{font-size:20px}.stat{padding-left:5px}.stat b{font-size:10.5px}.stat strong{font-size:22px}.namegroup time{font-size:13px}.actions{margin-left:0}.grid th button{font-size:11px;letter-spacing:-.1px}}
+@media(max-width:375px){.namegroup h1{font-size:18px}.namegroup{gap:7px}.namegroup time{font-size:12px}.wrap{width:calc(100% - 20px)}.stat b{font-size:10px}.actions .primary,.actions .secondary{font-size:11px}.actions{gap:6px}.actions .primary{padding-inline:6px}.segs button{font-size:11px}.grid .entity strong{font-size:12px}.grid table{font-size:12px}.stat strong{font-size:21px}.sortbox{gap:2px}.resultbar{gap:4px;padding:8px}.sortbox select{font-size:11px}.mini b{font-size:11px}.math b{font-size:16px}}
 @media screen and (min-width:761px) and (max-width:920px){.grid.focus-period th.sort-y2.sorted,.grid.focus-period td[data-col="y2"].selected{display:table-cell}}
 @media print{html,body{background:#fff;font-size:11px}.wrap{width:100%}.actions,.query,.filters,.sortbox,.reset,.close{display:none}.grid{overflow:visible;max-height:none}#result{overflow:visible;border:0}.grid table{table-layout:auto;font-size:10px}thead th{position:static}td,th{padding:4px;font-size:10px}thead{display:table-header-group}td{height:auto;break-inside:avoid}.name{min-width:125px}.name strong{font-size:10px}.subline,.subline em{font-size:9px}.track{display:none}.grid .minor,.grid .support{display:table-cell}th button i:not(.current){display:none}tr{break-inside:avoid}.stat small{display:none}.resultbar{padding-left:0}.stat strong{font-size:20px}.stat{flex-direction:row}footer{break-inside:avoid}@page{size:A3 landscape;margin:12mm}}
 
@@ -94,6 +87,43 @@ tbody tr{cursor:pointer}
 }
 footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated time{font-family:var(--digit)}.filters select:focus-visible{outline:2px solid var(--pine)}
 #inside>h2:first-child{margin-top:0}
+@media screen and (max-width:760px), screen and (max-width:980px) and (max-height:540px) and (pointer:coarse){
+ /* Vertical scrolling belongs to the page. Only the two row groups pan horizontally. */
+ #result,.grid{overflow:visible}
+ .grid{max-height:none}
+ #tbl{display:block;--inset:30px;--shown:3;--fund:clamp(132px,40vw,200px);--metric:calc((100vw - var(--inset) - var(--fund)) / var(--shown))}
+ #thead,#tbody{display:block;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-left:var(--fund)}
+ #thead::-webkit-scrollbar,#tbody::-webkit-scrollbar{display:none}
+ #thead{position:sticky;top:0;z-index:3;background:#eff4f2}
+ #tbody{border-radius:0 0 10px 10px}
+ #tbl tr{display:flex;width:max-content;scroll-margin-top:44px}
+ #tbl tr>:first-child{display:none}
+ #tbl th,#tbl td{display:flex;flex:none;align-items:center;justify-content:flex-end;width:var(--metric);min-width:0;padding:0 6px 0 2px}
+ #tbl th{position:static;z-index:auto}
+ #tbl th button{gap:1px}
+ #tbl th i:not(.current){display:none}
+ #tbl td{height:54px}
+ #tbl .name{position:sticky;left:0;z-index:1;order:-4;width:var(--fund);padding:0 8px 0 9px;justify-content:flex-start;box-shadow:inset -1px 0 #dce6e2,3px 0 5px -4px #15352d44}
+ #tbl .sort-m6,#tbl [data-col=m6]{order:-3}
+ #tbl .sort-rate,#tbl [data-col=rate]{order:-2}
+ #tbl .sort-ytd,#tbl [data-col=ytd]{order:-1}
+ #tbl th.name button::after{content:"";margin-left:auto;width:16px;height:12px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%235f8078' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h16M5 2 1 6l4 4m8-8 4 4-4 4'/%3E%3C/svg%3E")}
+ #tbl .entity{min-width:0;gap:2px}
+ #tbl .entity strong{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #tbl .subline{white-space:nowrap;flex-wrap:nowrap}
+ #tbl .subline b{padding:0 3px}
+ #tbl th button:focus-visible{outline-offset:-2px}
+ main>footer{display:none}
+ main.wrap{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+}
+@media screen and (max-width:375px){#tbl{--inset:22px}}
+@media screen and (max-width:356px){#tbl{--shown:2;--fund:clamp(153px,46vw,166px)}}
+@media screen and (max-width:437px){#tbl .subline em:has(+b){display:none}}
+@media screen and (min-width:478px) and (max-width:760px){#tbl{--shown:4}}
+@media screen and (min-width:568px) and (max-width:760px){#tbl{--shown:5}}
+@media screen and (min-width:640px) and (max-width:760px){#tbl{--shown:6}}
+@media screen and (min-width:710px) and (max-width:760px){#tbl{--shown:7}}
+@media screen and (min-width:761px) and (max-width:980px) and (max-height:540px) and (pointer:coarse){#tbl{--inset:44px;--shown:7}#tbl th button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -140,7 +170,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:21</time></span></footer>
+ <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:59</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -299,7 +329,27 @@ function stats(){
  a.push([paid,'近一年有分红',`${year} 只已成立满一年`],[five,'分红率 ≥ 5%','按未舍入值统计']);
  el('summary').innerHTML=a.map(([v,k,desc])=>`<div class="stat"><strong>${v}</strong><div><b>${k}</b><small>${desc}</small></div></div>`).join('');
 }
+const headRow=el('thead'),bodyRows=el('tbody');
+// Mirror horizontal gestures in either direction without echoing the mirrored scroll.
+let panSource,panOffset=0;
+for(const row of [headRow,bodyRows]){
+ const other=row===headRow?bodyRows:headRow;
+ row.addEventListener('scroll',()=>{
+  if(row.scrollLeft===panOffset)return;
+  panSource=row;panOffset=row.scrollLeft;
+  other.scrollLeft=panOffset;
+ },{passive:true});
+ row.addEventListener('scrollend',()=>{
+  if(row!==panSource||!panOffset)return;
+  const step=headRow.querySelector('.sort-m6').getBoundingClientRect().width;
+  const aligned=Math.round(panOffset/step)*step;
+  if(Math.abs(panOffset-aligned)>1)row.scrollLeft=aligned;
+ });
+}
 function render(){
+ const grid=el('grid'),mobile=getComputedStyle(headRow).position==='sticky';
+ const readingTable=mobile&&grid.getBoundingClientRect().top<0;
+ const oldLeft=headRow.scrollLeft;
  cols=columns();
 
  sorted=selected();stats();
@@ -318,7 +368,18 @@ function render(){
  el('tbody').innerHTML=sorted.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(c=>cell(r,c)).join('')}</tr>`).join('');
  el('empty').hidden=!!sorted.length;el('download').disabled=saving||!sorted.length;
  el('download').title='保存当前结果，'+sorted.length+' 只基金，按'+cols.find(c=>c[0]===key)[1]+(order===-1?'降序':'升序');
- el('grid').scrollTop=0;el('grid').scrollLeft=0;
+ if(mobile){
+  let left=sorted.length?oldLeft:0;
+  if(sorted.length&&key!=='name'){
+   const name=headRow.querySelector('.name').getBoundingClientRect();
+   const active=headRow.querySelector('.sorted').getBoundingClientRect();
+   const start=headRow.scrollLeft+active.left-name.right;
+   const end=start+active.width-(headRow.clientWidth-name.width);
+   left=Math.min(start,Math.max(end,left));
+  }
+  headRow.scrollLeft=bodyRows.scrollLeft=left;
+  if(readingTable)grid.scrollIntoView({block:'start'});
+ }else{grid.scrollTop=0;grid.scrollLeft=0}
 }
 function clearFilters(){
  for(const id of ['q','kind','ix','dv'])el(id).value='';
