@@ -103,10 +103,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
  #tbl th button{gap:1px}
  #tbl th i:not(.current){display:none}
  #tbl td{height:54px}
- #tbl .name{position:sticky;left:0;z-index:1;order:-4;width:var(--fund);padding:0 8px 0 9px;justify-content:flex-start;box-shadow:inset -1px 0 #dce6e2,3px 0 5px -4px #15352d44}
- #tbl .sort-m6,#tbl [data-col=m6]{order:-3}
- #tbl .sort-rate,#tbl [data-col=rate]{order:-2}
- #tbl .sort-ytd,#tbl [data-col=ytd]{order:-1}
+ #tbl .name{position:sticky;left:0;z-index:1;width:var(--fund);padding:0 8px 0 9px;justify-content:flex-start;box-shadow:inset -1px 0 #dce6e2,3px 0 5px -4px #15352d44}
  #tbl th.name button::after{content:"";margin-left:auto;width:16px;height:12px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%235f8078' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h16M5 2 1 6l4 4m8-8 4 4-4 4'/%3E%3C/svg%3E")}
  #tbl .entity{min-width:0;gap:2px}
  #tbl .entity strong{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -170,7 +167,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:59</time></span></footer>
+ <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 16:17</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -346,7 +343,7 @@ for(const row of [headRow,bodyRows]){
   if(Math.abs(panOffset-aligned)>1)row.scrollLeft=aligned;
  });
 }
-function render(){
+function render({revealSort=false}={}){
  const grid=el('grid'),mobile=getComputedStyle(headRow).position==='sticky';
  const readingTable=mobile&&grid.getBoundingClientRect().top<0;
  const oldLeft=headRow.scrollLeft;
@@ -370,7 +367,7 @@ function render(){
  el('download').title='保存当前结果，'+sorted.length+' 只基金，按'+cols.find(c=>c[0]===key)[1]+(order===-1?'降序':'升序');
  if(mobile){
   let left=sorted.length?oldLeft:0;
-  if(sorted.length&&key!=='name'){
+  if(revealSort&&sorted.length&&key!=='name'){
    const name=headRow.querySelector('.name').getBoundingClientRect();
    const active=headRow.querySelector('.sorted').getBoundingClientRect();
    const start=headRow.scrollLeft+active.left-name.right;
@@ -385,6 +382,7 @@ function clearFilters(){
  for(const id of ['q','kind','ix','dv'])el(id).value='';
  el('scope').value='size';el('full').checked=false;floor=0;
  key='m6';order=-1;
+ headRow.scrollLeft=bodyRows.scrollLeft=0;
 }
 function show(html){
  el('inside').innerHTML=html;
@@ -501,11 +499,11 @@ el('q').oninput=render;
 for(const k of ['kind','scope','ix','dv','full'])el(k).onchange=render;
 nodes('[data-amount]').forEach(e=>e.onclick=()=>{floor=+e.dataset.amount;render()});
 el('clear').onclick=el('clear2').onclick=()=>{clearFilters();render()};
-el('dir').onclick=()=>{order=-order;render()};
-el('srt').onchange=()=>{key=el('srt').value;order=key==='name'?1:-1;render()};
+el('dir').onclick=()=>{order=-order;render({revealSort:true})};
+el('srt').onchange=()=>{key=el('srt').value;order=key==='name'?1:-1;render({revealSort:true})};
 el('thead').addEventListener('click',e=>{
  const picked=e.target.closest('[data-sort]')?.dataset.sort;if(!picked)return;
- order=key===picked?-order:picked==='name'?1:-1;key=picked;render();
+ order=key===picked?-order:picked==='name'?1:-1;key=picked;render({revealSort:true});
  el('thead').querySelector(`[data-sort="${key}"]`)?.focus({preventScroll:true});
 });
 indexOptions();clearFilters();render();
