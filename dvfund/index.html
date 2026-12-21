@@ -18,7 +18,7 @@ permalink: /dvfund/
 *{box-sizing:border-box}*[hidden]{display:none!important}html{font:14px/1.5 var(--font);color:var(--ink);background:#f7f9f8;-webkit-text-size-adjust:100%}body,h1,h2,h3,p{margin:0}button,input,select{color:inherit;font:inherit}button,select{cursor:pointer}button{background:none;padding:0;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:500;transition:color .12s,background .12s}button:disabled{cursor:default;opacity:.6}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #0a8c79;outline-offset:2px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(100% - clamp(42px,7vw,140px),1584px);margin:auto}
 header{background:#fff;border-top:4px solid var(--pine);border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0 19px}.over{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.03em}.over svg{width:24px;height:24px}.over span{width:3px;height:3px;border-radius:50%;background:#96a69f}.over time{font:600 13px var(--digit);letter-spacing:.07em}.namegroup h1{font-size:clamp(24px,2.2vw,36px);line-height:1.22;letter-spacing:.012em;margin:10px 0 0;font-weight:660}.actions{display:flex;gap:10px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:22px 0 18px}.namegroup{display:flex;align-items:baseline;gap:14px;white-space:nowrap}.namegroup h1{font-size:clamp(24px,2.2vw,36px);line-height:1.22;letter-spacing:.012em;font-weight:660}.namegroup time{font:600 clamp(15px,1.3vw,20px)/1.2 var(--digit);color:var(--pine);font-variant-numeric:tabular-nums;letter-spacing:.015em}.actions{display:flex;gap:10px;align-items:center}
 .primary,.secondary,.close{font-size:13px;height:38px;padding:0 15px;border-radius:7px;border:1px solid #cbd8d3}
 .primary{background:var(--pine);color:#fff;border-color:var(--pine)}.primary:hover{background:var(--pine2)}.secondary:hover,.close:hover{background:var(--mist);color:var(--pine)}
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:15px 0 20px}
@@ -56,19 +56,24 @@ dialog{padding:0;border:0;border-radius:15px;width:min(604px,94vw);color:inherit
 @media(max-width:1060px){.name{min-width:202px}td,th{padding-inline:7px}.track{display:none}.smart b{min-width:0}.stat{padding-left:12px;gap:7px}.stat small{font-size:11px}.stat b{font-size:12px}.stat strong{font-size:25px}.info{grid-template-columns:1.1fr 1fr 1fr 1fr}.entity strong{font-size:13px}.filters .check{margin-left:0}th button{gap:2px}th button i{font-size:11px}}
 @media(max-width:920px){.stat small,.grid .minor{display:none}.stat{flex-direction:column-reverse;gap:5px;align-items:flex-start}.stat strong{font-size:26px}.stat b{font-size:12px}.top{padding:20px 0 16px}.info{padding:13px 0}.resultbar{flex-wrap:wrap;gap:6px 12px}.resultbar span{order:3;width:100%}.name{min-width:188px}}
 @media(max-width:760px){
- .wrap{width:calc(100% - 28px)}.top{position:relative;gap:0;padding:16px 0 14px}.over{gap:7px;letter-spacing:0;font-size:11.5px}.over svg{width:19px;height:19px}.over time{font-size:12px}
- .namegroup h1{font-size:22px;margin:12px 0 3px;letter-spacing:0}.actions{position:absolute;right:0;bottom:12px;gap:7px}.actions .secondary,.actions .primary{font-size:12px;padding-inline:9px;height:33px}.actions svg{width:15px;height:15px}.info{grid-template-columns:repeat(4,1fr);gap:0;padding:12px 0 14px}.stat{gap:3px;padding-left:11px;align-items:center}.stat:first-child{padding-left:0}.stat strong{font-size:24px}.stat b{font-size:11px;line-height:1.4;font-weight:500}.stat+.stat:before{height:70%;top:15%}
+ .wrap{width:calc(100% - 28px)}.top{gap:10px 12px;padding:15px 0 12px}.namegroup{gap:10px}.namegroup time{font-size:14px}
+ .namegroup h1{font-size:22px;letter-spacing:0}.actions{gap:7px;margin-left:auto}.actions .secondary,.actions .primary{font-size:12px;padding-inline:9px;height:33px}.actions svg{width:15px;height:15px}.info{grid-template-columns:repeat(4,1fr);gap:0;padding:12px 0 14px}.stat{gap:3px;padding-left:11px;align-items:center}.stat:first-child{padding-left:0}.stat strong{font-size:24px}.stat b{font-size:11px;line-height:1.4;font-weight:500}.stat+.stat:before{height:70%;top:15%}
  .query{grid-column:1/-1;grid-row:1}.query input{width:100%;max-width:none;height:38px;font-size:14px}
  .filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}.scales{grid-row:2;grid-column:1/-1;justify-content:space-between;height:39px}.segs{flex:1;justify-content:space-evenly;gap:0}.segs button{flex:1;padding-inline:3px;height:30px;font-size:12px}.filters select{min-width:0;height:38px;font-size:13px}.scales select{height:35px;padding-left:10px}#ix,#dv{width:100%;max-width:none}.check{font-size:12px;margin:auto;gap:4px;white-space:nowrap;height:36px}.reset{grid-row:5;grid-column:2;display:none}
  .resultbar{padding:9px 10px;gap:7px}.resultbar strong{font-size:13px}.resultbar span{font-size:11px}.sortbox select{height:31px;padding-right:24px;background-position:right 8px center}.sortbox button{height:31px}.sortbox label{display:none}
  .grid{max-height:max(505px,65dvh)}.grid table{font-size:13px;table-layout:fixed;width:100%}.grid .support,thead th:first-child,tbody td:first-child,.grid .mobilehide{display:none}
  td,th{padding-inline:5px}.name{min-width:0;width:auto;white-space:normal;padding-left:10px!important}.grid td.last,.grid th.last{padding-right:8px!important}.grid th:not(.name){width:80px;font-size:11.5px}.grid th.name{font-size:12px}.grid th button{height:40px}.grid .entity strong{font-size:12.5px;overflow-wrap:anywhere}.grid .subline{font-size:11px;gap:4px}.grid .subline em{font-size:10.5px}.grid .subline b{font-size:10px}.grid .subline .note{display:inline}
  .grid th i:not(.current){display:none}
+ @media screen{
+  .grid.focus-period th.sort-m6,.grid.focus-period td[data-col="m6"]{display:none}
+  .grid.focus-period th.sorted,.grid.focus-period td.selected{display:table-cell}
+ }
  footer{display:block;font-size:11px;line-height:1.6}footer span{display:block}
  .sheet{padding:20px 16px}.sheet h2{font-size:18px;margin-top:8px}.math{padding:10px;gap:5px}.math b{font-size:18px}.math small{font-size:10.5px}.facts{grid-template-columns:1fr;gap:0}.facts div{padding:7px 0}.mini{gap:2px;padding:10px 8px}.mini b{font-size:12px}.mini span{font-size:11px}.close{right:11px;top:10px}.query input:focus{font-size:16px}
 }
-@media(max-width:495px){.actions .secondary{border:0;padding:0 2px;gap:0;font-size:12px;color:var(--pine)}.actions .secondary svg,.actions .primary svg{display:none}.actions .primary{padding-inline:8px;height:30px}.namegroup h1{font-size:20px}.stat{padding-left:5px}.stat b{font-size:10.5px}.stat strong{font-size:22px}.actions{bottom:14px}.grid th:not(.name){width:73px}.grid th button{font-size:11px;letter-spacing:-.1px}}
-@media(max-width:375px){.namegroup h1{font-size:18px}.wrap{width:calc(100% - 20px)}.stat b{font-size:10px}.actions .primary,.actions .secondary{font-size:11px}.actions{gap:6px}.actions .primary{padding-inline:6px}.segs button{font-size:11px}.grid th:not(.name){width:65px}.grid .entity strong{font-size:12px}.grid table{font-size:12px}.stat strong{font-size:21px}.sortbox{gap:2px}.resultbar{gap:4px;padding:8px}.sortbox select{font-size:11px}.mini b{font-size:11px}.math b{font-size:16px}}
+@media(max-width:495px){.actions .secondary{border:0;padding:0 2px;gap:0;font-size:12px;color:var(--pine)}.actions .secondary svg,.actions .primary svg{display:none}.actions .primary{padding-inline:8px;height:30px}.namegroup h1{font-size:20px}.stat{padding-left:5px}.stat b{font-size:10.5px}.stat strong{font-size:22px}.namegroup time{font-size:13px}.actions{margin-left:0}.grid th:not(.name){width:73px}.grid th button{font-size:11px;letter-spacing:-.1px}}
+@media(max-width:375px){.namegroup h1{font-size:18px}.namegroup{gap:7px}.namegroup time{font-size:12px}.wrap{width:calc(100% - 20px)}.stat b{font-size:10px}.actions .primary,.actions .secondary{font-size:11px}.actions{gap:6px}.actions .primary{padding-inline:6px}.segs button{font-size:11px}.grid th:not(.name){width:65px}.grid .entity strong{font-size:12px}.grid table{font-size:12px}.stat strong{font-size:21px}.sortbox{gap:2px}.resultbar{gap:4px;padding:8px}.sortbox select{font-size:11px}.mini b{font-size:11px}.math b{font-size:16px}}
+@media screen and (min-width:761px) and (max-width:920px){.grid.focus-period th.sort-y2.sorted,.grid.focus-period td[data-col="y2"].selected{display:table-cell}}
 @media print{html,body{background:#fff;font-size:11px}.wrap{width:100%}.actions,.query,.filters,.sortbox,.reset,.close{display:none}.grid{overflow:visible;max-height:none}#result{overflow:visible;border:0}.grid table{table-layout:auto;font-size:10px}thead th{position:static}td,th{padding:4px;font-size:10px}thead{display:table-header-group}td{height:auto;break-inside:avoid}.name{min-width:125px}.name strong{font-size:10px}.subline,.subline em{font-size:9px}.track{display:none}.grid .minor,.grid .support{display:table-cell}th button i:not(.current){display:none}tr{break-inside:avoid}.stat small{display:none}.resultbar{padding-left:0}.stat strong{font-size:20px}.stat{flex-direction:row}footer{break-inside:avoid}@page{size:A3 landscape;margin:12mm}}
 
 tbody tr{cursor:pointer}
@@ -97,13 +102,12 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
 <symbol id="book" viewBox="0 0 24 24"><path d="M4 6v13a2 2 0 0 1 2-2h13V3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13M8 8h7M8 12h4"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9a8 8 0 1 1 0 6"/></symbol>
-<symbol id="mark" viewBox="0 0 32 32"><path fill="#037364" stroke="none" d="M1 9 12 3V23L1 29Z"/><path fill="#459b88" stroke="none" d="M15 5 24 0V20L15 25Z"/><path fill="#aabf82" stroke="none" d="M27 3 32 0V18L27 21Z"/></symbol>
 </svg>
 <header>
  <div class="wrap top">
   <div class="namegroup">
-   <div class="over"><svg aria-hidden="true"><use href="#mark"/></svg>基金比较<span></span>Wind 金融终端<span></span><time datetime="2026-12-18">2026.12.18</time></div>
    <h1>红利与高股息指数基金</h1>
+   <time datetime="2026-12-18">2026.12.18</time>
   </div>
   <div class="actions">
    <button type="button" class="secondary" id="how"><svg><use href="#book"/></svg>数据口径</button>
@@ -120,7 +124,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
     <select aria-label="规模口径" id="scope"><option value="size">份额规模</option><option value="total">合计规模</option></select>
     <div class="segs" role="group" aria-label="规模门槛"><button data-amount="0" aria-pressed="true">不限</button><button data-amount="5000" aria-pressed="false">&gt; 5000 万</button><button data-amount="10000" aria-pressed="false">&gt; 1 亿</button></div>
   </div>
-  <select aria-label="近一年分红条件" id="dv"><option value="">全部分红情况</option><option value="paid">有分红</option><option value="zero">未分红</option><option value="3">分红率 ≥ 3%</option><option value="5">分红率 ≥ 5%</option><option value="12">分红 ≥ 12 次</option></select>
+  <select aria-label="近一年分红条件" title="按近一年分红率或次数筛选" id="dv"><option value="">全部分红情况</option><option value="paid">有分红</option><option value="zero">未分红</option><option value="3">分红率 ≥ 3%</option><option value="5">分红率 ≥ 5%</option><option value="4">分红 ≥ 4 次</option><option value="12">分红 ≥ 12 次</option></select>
   <select id="ix" aria-label="跟踪指数"><option value="">全部跟踪指数</option></select>
   <label class="check"><input type="checkbox" id="full">成立满 1 年</label>
   <button class="reset" id="clear"><svg><use href="#restart"/></svg>重置</button>
@@ -135,7 +139,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:03</time></span></footer>
+ <footer><span>数据来自 Wind 客户端，截止 2026 年 12 月 18 日。分红统计期为 2025 年 12 月 19 日至 2026 年 12 月 18 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-21 15:18</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -148,8 +152,9 @@ function shortName(n){
   return n.replace(/A$/,'').replace(/ETF|联接|指数/g,'').replace(/低波动率?/g,'低波').replace(/中央企业/g,'央企').replace(/国有企业/g,'国企').replace(/高股息投资/g,'高股息').replace(/港股通中国内地企业/g,'港股通内地').replace(/港股通中国央企/g,'港股通央企').replace('东方红中证东方红红利','东方红红利').replace(/标普中国A股/g,'标普A股').replace(/港股通高股息精选/g,'港股通高息精选');
 }
 
-function reportSVG(list,summary,sortText,scope='size'){
-  const n=list.length, W=1320, rh=n<=70?53:42, header=168, foot=106;
+function reportSVG(list,summary,sortText,scope='size',sortKey='m6',sortOrder=-1){
+  const lines=Array.isArray(summary)?summary:[summary];
+  const n=list.length, W=1320, rh=n<=70?53:42, header=168+26*(lines.length-1), foot=106;
   const H=header+n*rh+foot, dark='#162f39',muted='#4e626e',teal='#006b60',ink='#192f36',light='#e0eee9',tint='#eff6f3';
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const pieces=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" style="font-variant-numeric:tabular-nums">`];
@@ -158,27 +163,38 @@ function reportSVG(list,summary,sortText,scope='size'){
   const end=(x,y,s,z=18,c=ink,b=400)=>txt(x,y,s,z,c,b,'end');
   const num=(v,p=2)=>v==null?'—':Number(v).toFixed(p);
   const yp=v=>v>0?num(v,1)+'%':'';
-  const sz=(r)=>r?num(r[scope]/1e8):'—';
+  const sz=r=>num(r[scope]/1e8,scalePrecision(r[scope]));
   const retColor=v=>v==null?'#9da9a9':v<0?'#08715f':v>0?'#a64839':ink;
   const date='2026.12.18';
   rect(0,0,W,H,'#ffffff');rect(0,0,W,8,teal);
   const title='红利与高股息指数基金';
-  txt(33,60,title,36,dark,700);end(W-34,58,date,24,teal,600);
-  txt(34,98,summary,18,muted);end(W-33,98,sortText,18,teal,600);
+  txt(33,60,title,36,dark,700);txt(415,59,date,22,teal,600);
+  lines.forEach((line,i)=>txt(34,98+26*i,line,18,muted));
+  end(W-33,98,sortText,18,teal,600);
   const headY=header-43;
   rect(27,headY,W-54,43,dark);
-  const hd=(x,s,left=false)=>txt(x,headY+28,s,17,'#ffffff',600,left?'start':'end');
-  hd(64,'序');hd(88,'基金代码',true);hd(213,'基金简称',true);[545,639,733,827,921,1015,1101,1185,1280].forEach((x,i)=>hd(x,['规模/亿','1月涨幅','3月涨幅','6月涨幅','1年涨幅','2年涨幅','管托费','年内次数','分红率'][i]))
+  const colKeys=['name','scale','m1','m3','m6','y1','y2','fee','ytd','rate'];
+  const edges=[203,459,555,649,743,837,931,1025,1111,1199,1293];
+  const active=colKeys.indexOf(sortKey), arrow=sortOrder===-1?'↓':'↑';
+  const highlight=(y,h,color)=>{if(active>=0)rect(edges[active],y,edges[active+1]-edges[active],h,color)};
+  const weight=(k,normal=400)=>sortKey===k?700:normal;
+  highlight(headY,43,teal);
+  const hd=(x,s,k='',left=false)=>txt(x,headY+28,s+(k===sortKey?' '+arrow:''),k===sortKey?(k==='ytd'?15:16):17,'#ffffff',600,left?'start':'end');
+  hd(64,'序');hd(88,'基金代码','',true);hd(213,'基金简称','name',true);
+  const labels=[scope==='total'?'合计/亿':'份额/亿','1月涨幅','3月涨幅','6月涨幅','1年涨幅','2年涨幅','管托费','年内次数','分红率'];
+  [545,639,733,827,921,1015,1101,1185,1280].forEach((x,i)=>hd(x,labels[i],colKeys[i+1]));
   list.forEach((r,i)=>{
     const y=header+i*rh,cy=y+rh/2+6;
     if(i%2===0)rect(27,y,W-54,rh,'#f3f6f6');
+    highlight(y,rh,i%2===0?'#dfefeb':'#eaf6f2');
     if(i>0&&i%10===0)rect(27,y,W-54,1.3,'#becfcf');
     end(64,cy,i+1,16,i<3?teal:muted,i<3?700:400);
-    txt(88,cy,r.code,17,ink,600);txt(213,cy,shortName(r.name),17,ink,500);
-      end(545,cy,sz(r));
-      [r.m1,r.m3,r.m6,r.y1,r.y2].forEach((v,j)=>end(639+j*94,cy,num(v),18,retColor(v),j===2?600:400));
-      end(1101,cy,num(r.fee));if(r.ytd)end(1185,cy,r.ytd);
-      rect(1199,y,94,rh,i%2===0?'#e2f0ec':'#eef7f4');if(r.rate>0)end(1280,cy,yp(r.rate),18,teal,700);
+    const short=shortName(r.name);
+    txt(88,cy,r.code,17,ink,600);txt(213,cy,short,Math.min(17,235/short.length),ink,weight('name',500));
+    end(545,cy,sz(r),18,ink,weight('scale'));
+    ['m1','m3','m6','y1','y2'].forEach((k,j)=>end(639+j*94,cy,num(r[k]),18,retColor(r[k]),weight(k)));
+    end(1101,cy,num(r.fee),18,ink,weight('fee'));if(r.ytd)end(1185,cy,r.ytd,18,ink,weight('ytd'));
+    if(r.rate>0)end(1280,cy,yp(r.rate),18,teal,weight('rate',500));
   });
   const bot=header+n*rh;
   rect(27,bot,W-54,1.5,dark);
@@ -221,10 +237,11 @@ for(const r of main){
 const val=(v,p=2)=>v==null?'—':Number(v).toFixed(p),percent=v=>v==null?'—':val(v)+'%',rate=v=>v>0?val(v,1)+'%':'';
 const change=v=>v==null?'na':v>0?'up':v<0?'down':'';
 const fmtSize=(r,c,n=2)=>val(r[c]/1e8,n);
-let key='m6',order=-1,floor=0,sorted=[],cols=[];
+function scalePrecision(v){return Math.abs(v-5e7)<1e6||Math.abs(v-1e8)<1e6?4:2}
+let key='m6',order=-1,floor=0,sorted=[],cols=[],saving=false;
 const getScope=()=>el('scope').value;
 const scName=()=>getScope()==='size'?'份额':'合计';
-const amountLabel=()=>floor===0?'不限规模':floor===5000?'规模 > 5000 万':'规模 > 1 亿';
+const amountLabel=()=>floor===0?'规模不限':floor===5000?'规模 > 5000 万':'规模 > 1 亿';
 function columns(){
  const nm=['name','基金简称','name'],sz=['scale',scName()+' / 亿','support'],dv=['rate','分红率','coin last'];
  return [nm,sz,['m1','1月涨幅','support'],['m3','3月涨幅','support'],['m6','6月涨幅',''],['y1','1年涨幅','support'],['y2','2年涨幅','minor'],['fee','管托费','minor'],['ytd','年内次数','support'],dv];
@@ -247,7 +264,7 @@ function selected(){
   if(idx&&r.group!==idx)return false;
   if(floor&&r[getScope()]<=floor*10000)return false;
   if(full&&r.period!=='满1年')return false;
-  if((payout==='paid'&&!r.num)||(payout==='zero'&&r.num)||(payout==='12'&&r.num<12)||(['3','5'].includes(payout)&&r.rate<Number(payout)))return false;
+  if((payout==='paid'&&!r.num)||(payout==='zero'&&r.num)||(['4','12'].includes(payout)&&r.num<Number(payout))||(['3','5'].includes(payout)&&r.rate<Number(payout)))return false;
   if(words.length&&!words.every(w=>r.search.includes(w)))return false;
   return true;
  }).sort((a,b)=>compare(a,b)||compare(a,b,'m6',-1)||a.code.localeCompare(b.code));
@@ -268,7 +285,7 @@ function cell(r,col){
  else if(k==='rate')s=v>0?`<span class="smart"><span class="track" aria-hidden="true"><i style="width:${Math.min(100,v*100/11).toFixed(3)}%"></i></span><b>${rate(v)}</b></span>`:'';
  else if(['m1','m3','m6','y1','y2'].includes(k)){s=percent(v);cls+=' '+change(v)}
  else if(k==='fee')s=percent(v);
- else if(k==='scale')s=val(v/1e8,Math.abs(v-5e7)<1e6||Math.abs(v-1e8)<1e6?4:2);
+ else if(k==='scale')s=val(v/1e8,scalePrecision(v));
  else if(k==='ytd')s=v||'';
  else s=esc(v);
  return `<td data-col="${k}" class="${cls}${key===k?' selected':''}">${s}</td>`;
@@ -285,18 +302,21 @@ function render(){
  cols=columns();
 
  sorted=selected();stats();
+ el('grid').classList.toggle('focus-period',['m1','m3','y1','y2'].includes(key));
  document.querySelector('.filters').classList.toggle('active',!!(floor||el('full').checked||['kind','ix','dv','q'].some(k=>el(k).value)||getScope()!=='size'));
  nodes('[data-amount]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.amount===floor)));
  el('number').textContent=`${sorted.length} / ${main.length} 只基金`;
  const chosen=el('ix').value;
  const group=indexGroups.get(chosen);
- el('tip').textContent=group?chosen+'　·　'+group.codes.size+' 个指数代码　·　全组 '+group.count+' 只基金':'点击简称查看详情。次数按年内统计，分红率按近一年计算。';
+ const countFilter=['4','12'].includes(el('dv').value);
+ el('tip').textContent=countFilter?'按近一年分红次数筛选，表中次数从年初起算。':group?chosen+'　·　'+group.codes.size+' 个指数代码　·　全组 '+group.count+' 只基金':'点击简称查看详情。次数按年内统计，分红率按近一年计算。';
  el('srt').innerHTML=cols.map(([k,s])=>`<option value="${k}">${s}</option>`).join('');
  el('srt').value=key;el('dir').textContent=order===-1?'↓':'↑';
  el('dir').setAttribute('aria-label',order===-1?'当前降序，切换升序':'当前升序，切换降序');
  el('thead').innerHTML=`<tr><th scope="col">序</th>${cols.map(([k,t,c])=>`<th scope="col" class="${c} ${k===key?'sorted':''} sort-${k}" aria-sort="${k===key?(order===-1?'descending':'ascending'):'none'}"><button type="button" data-sort="${k}" aria-label="按${t}排序">${esc(t)}<i aria-hidden="true" class="${key===k?'current':''}">${key===k?(order===-1?'↓':'↑'):'↕'}</i></button></th>`).join('')}</tr>`;
  el('tbody').innerHTML=sorted.map((r,i)=>`<tr><td>${i+1}</td>${cols.map(c=>cell(r,c)).join('')}</tr>`).join('');
- el('empty').hidden=!!sorted.length;el('download').disabled=!sorted.length;
+ el('empty').hidden=!!sorted.length;el('download').disabled=saving||!sorted.length;
+ el('download').title='保存当前结果，'+sorted.length+' 只基金，按'+cols.find(c=>c[0]===key)[1]+(order===-1?'降序':'升序');
  el('grid').scrollTop=0;el('grid').scrollLeft=0;
 }
 function clearFilters(){
@@ -339,7 +359,7 @@ function methodology(){
  <p>表内使用精简名称，点击可核对 Wind 名称、净值日期和每份分红金额。</p>
  <h3>近一年分红率</h3>
  <p>将 2025-12-19 至 2026-12-18 的每份现金分红相加，除以最新单位净值。这一比例不同于跟踪指数的股息率及基金总回报。</p>
- <p>表内次数从本年初起算，点击基金简称可查看近一年的分红次数和金额。零分红次数和零分红率留空。成立不足一年不做年化。筛选、排序以未舍入值为准。</p>
+ <p>分红筛选按近一年统计，包含恰好达到门槛的基金。表内次数从本年初起算，点击基金简称可查看近一年的分红次数和金额。零分红次数和零分红率留空。成立不足一年不做年化。筛选、排序以未舍入值为准。</p>
  <h3>规模与净值</h3>
  <p>份额规模只计所列份额，合计规模汇总同一基金所有份额。按各基金最新公告披露规模严格筛选，ETF 与联接分别计算。超过 5000 万元的分别有 171 只和 186 只。点击基金可查看披露日期。</p>
  <p>净值以 2026-12-18 为截止日，点击基金简称可以核对各基金实际披露净值的日期。涨幅采用 Wind 复权单位净值增长率，横线表示历史不足或不适用。管托费为年管理费率与年托管费率之和。</p>
@@ -353,15 +373,45 @@ function message(s){clearTimeout(notifyTimer);el('status').textContent=s;el('sta
 function downloadLink(blob,name){
  const a=document.createElement('a'),url=URL.createObjectURL(blob);a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
+function summaryLines(items){
+ const lines=[];
+ let line='';
+ const units=s=>Array.from(s).reduce((len,c)=>len+(c.charCodeAt(0)<128?0.7:1),0);
+ for(const item of items){
+   if(line&&units(line+'  ·  '+item)>53){lines.push(line);line=''}
+   if(line)line+='  ·  ';
+   for(const c of item){
+     if(units(line+c)>53){lines.push(line);line=''}
+     line+=c;
+   }
+ }
+ if(line)lines.push(line);
+ return lines;
+}
+function pictureSnapshot(){
+ const requested=el('srt').value;
+ if(requested&&requested!==key){key=requested;order=key==='name'?1:-1}
+ const matches=selected();
+ const visible=Array.from(el('tbody').querySelectorAll('.entity'),b=>b.dataset.code);
+ if(matches.length!==visible.length||matches.some((r,i)=>r.code!==visible[i]))render();
+ const n=matches.length,scope=getScope(),sortKey=key,sortOrder=order,q=el('q').value.trim();
+ const chosen=el('dv').value?'近一年'+el('dv').selectedOptions[0].textContent:'';
+ const conditions=[q?'搜索「'+q+'」':'',el('kind').value,el('ix').value,chosen,el('full').checked?'成立满 1 年':''].filter(Boolean);
+ const scale=scName()+amountLabel(),label=key==='scale'?scName()+'规模':columns().find(c=>c[0]===key)[1];
+ const sortLabel=label+(order===-1?'降序':'升序');
+ const lines=summaryLines([n+' 只基金',...conditions,scale]);
+ const tags=[...conditions,(floor||scope==='total')?scale:''].filter(Boolean).join('_')
+   .replace(/\s/g,'').replace(/>/g,'大于').replace(/[\\/:*?"<>|]/g,'');
+ const name=['红利基金','20261218',Array.from(tags).slice(0,40).join(''),sortLabel,n+'只'].filter(Boolean).join('_');
+ return {matches,lines,scope,sortKey,sortOrder,sortLabel,name,n};
+}
 async function savePicture(){
- if(!sorted.length)return;
- const name=`红利基金_基金总表_${sorted.length}只_20261218`,n=sorted.length;
- const criteria=[n+' 只',scName()+amountLabel(),el('kind').value||'',el('full').checked?'成立满 1 年':'',el('dv').value?el('dv').selectedOptions[0].textContent:'',el('ix').value?el('ix').value:''].filter(Boolean);
- const label=cols.find(a=>a[0]===key)[1];
- const desc=criteria.join('   ·   '),descFit=desc.length>47?desc.slice(0,46)+'…':desc;
- const {svg,width,height}=reportSVG(sorted,descFit,'按'+label+(order===-1?'降序':'升序'),getScope());
+ if(saving)return;
+ const {matches,lines,scope,sortKey,sortOrder,sortLabel,name,n}=pictureSnapshot();
+ if(!n)return;
+ const {svg,width,height}=reportSVG(matches,lines,'按'+sortLabel,scope,sortKey,sortOrder);
  const source=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(source);
- el('download').disabled=true;el('download').querySelector('span').textContent='生成中…';
+ saving=true;el('download').disabled=true;el('download').querySelector('span').textContent='生成中…';
  try{
    const img=new Image();
    await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
@@ -370,9 +420,9 @@ async function savePicture(){
    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
    const png=await new Promise(res=>canvas.toBlob(res,'image/png'));
    if(!png)throw Error('canvas');
-   downloadLink(png,name+'.png');message(`已生成含 ${n} 只基金的长图`);canvas.width=1;canvas.height=1;
+   downloadLink(png,name+'.png');message(`已保存 ${n} 只基金，按${sortLabel}`);canvas.width=1;canvas.height=1;
  }catch(e){downloadLink(source,name+'.svg');message('当前浏览器改用矢量图格式保存')}
- finally{URL.revokeObjectURL(url);el('download').querySelector('span').textContent='保存图片';el('download').disabled=!sorted.length}
+ finally{URL.revokeObjectURL(url);saving=false;el('download').querySelector('span').textContent='保存图片';el('download').disabled=!sorted.length}
 }
 el('tbody').addEventListener('click',e=>{let c=e.target.closest('[data-code]')?.dataset.code||e.target.closest('tr')?.querySelector('button[data-code]')?.dataset.code;if(c)details(byCode.get(c))});
 el('inside').addEventListener('click',e=>{
