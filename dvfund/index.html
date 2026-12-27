@@ -263,6 +263,28 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
  .heat-table thead,.heat-table tbody{overflow:visible}
  .heat-table td,#heatLegend{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+.heat-title .sector-help{font-size:12px;font-weight:550;color:var(--pine);gap:4px;padding:4px 9px;border-radius:6px;background:#edf6f2}
+.sector-help:hover{background:#dceee8}
+.heat-title .sector-help::after{content:"›";font:16px/1 var(--digit)}
+.sector-guide{margin:15px 0}
+.sector-guide>div{display:grid;grid-template-columns:1fr .9fr 1.5fr .9fr;align-items:center;text-align:center;border-bottom:1px solid #e3ece8;min-height:36px;font-size:13px}
+.sector-guide>div:nth-child(odd){background:#f7faf9}
+.sector-guide>div:first-child{background:#e3f0eb;color:var(--pine2)}
+.sector-guide b{font-weight:600;color:var(--pine2)}
+.sector-guide span,.sector-guide b{padding:6px 2px;line-height:1.4}
+.sector-note{padding:10px 12px;background:#eff6f3;border-radius:8px;font-size:12px;margin:10px 0}
+.sector-note>strong{font-size:13px}
+.sector-note div{margin-top:6px;display:flex;gap:3px 12px;justify-content:space-between;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.sector-note b{color:var(--pine2);font-weight:580}
+.sector-note span{color:var(--sub)}
+.heat-title .date-block{display:flex;align-items:center;gap:12px}
+@media(max-width:620px){
+ .heat-title .date-block span{display:none}
+ .sector-guide>div{font-size:12px;grid-template-columns:1fr 1fr 1.45fr 1fr}
+ .sector-guide span,.sector-guide b{padding-inline:2px;text-wrap:balance}
+ .sector-note div{flex-direction:column}
+}
+@media(max-width:355px){.sector-guide>div{font-size:11px}}
 
 </style>
 </head>
@@ -335,7 +357,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
   <div id="heatTables"></div>
   <div id="noIndices" hidden><strong>没有符合条件的指数</strong><button type="button" class="secondary" id="clearIndices">清除筛选</button></div>
  </section>
- <footer><span id="sourceNote">数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span id="riskNote">历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-27 21:02</time></span></footer>
+ <footer><span id="sourceNote">数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span id="riskNote">历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-27 21:12</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -635,7 +657,8 @@ function indexDetails(group,standalone=false){
  ${all(m,true)}${all(h,false)}${changes}
  ${!h&&!m&&t?`<p class="foot">${x.count?`该期指数含 ${x.count} 只成份股。`:''}本期仅核实前十大权重。</p>`:''}
  <h4>行业分布</h4>
- ${s?source(s,s.source||'行业权重来源')+weights(s,true):'<p class="foot">暂未取得可核验的行业分布。</p>'}
+ ${s?alignmentNote(x):''}
+ ${s?source(s,s.source||'原始行业权重来源')+weights(s,true):'<p class="foot">暂未取得可核验的行业分布。</p>'}
  </section>`;
 }
 function details(r){
@@ -681,7 +704,7 @@ function methodology(){
  <p>指数资料来自中证、恒生、华证、国证及新华等机构的公开披露。每项标明资料日期，行情截至该指数于 2026-12-25 或之前最近可核实的收盘日。指数的成份和权重不采用基金持仓。全量权重和前十大权重可能属于不同报告日。</p>
  <p>表格的“股息率”指跟踪指数的股息率。官方数据日与该指数最近可核实的交易日相差不足 2 个自然日时，只显示官方值。相差 2 天或以上且可推算时，基金和指数表用斜体标明推算值，详情同时列出两者。没有可用点位时保留官方值，没有官方股息率时留空。</p>
  <p>推算指数股息率 ＝ 官方股息率 × 披露日价格指数收盘点位 ÷ 最近收盘点位。两端使用同一价格指数、同一币种，假设股息金额不变，未计入期间调样、除息及派息变化。基金近一年分红率另按基金现金分红计算。</p>
- <p>指数页按行业分类体系分表。中证、恒生、华证和国证分别保留原始行业名称，新华中诚信红利价值使用国证行业分类。同一权重在各表颜色相同。点击列名可在该表内排序，点击指数名称可核对成份、资料日期与来源。空白表示该项没有单独列示的权重。</p>
+ <p>指数页将中证、华证和国证按一级行业名称归并。华证的日常消费、材料、医药医疗及医疗保健、电信服务分别归入主要消费、原材料、医药卫生、通信服务。国证的电信业务归入通信服务。相同大类的权重相加，未单列的项目留空。各机构对个股的分类可能不同，点击“行业对照”可核对。恒生的地产建筑业含建筑施工，另有综合企业，单独列示。新华中诚信红利价值采用国证行业分类。同一权重在各表颜色相同。点击列名可在该表内排序，点击指数名称可核对成份、资料日期与来源。空白表示该项没有单独列示的权重。</p>
  <p>恒生的行业分布按官方成份股分类和权重汇总，其他行业分布按所列来源披露。国证将近期名单和月末全量权重分列。调入和调出按两期股票代码比较，近期未披露的权重留空。详情中的条形图按各列表最高权重等比例缩放。</p>
  <h3>同指数基金</h3>
  <p>按跟踪标的全称归组，去掉末尾的“指数”和 CNY、HKD、CPR、人民币、港币、港元等币种标记。联接关系采用公开基金主页关联的 ETF，并复核双方标的。详情显示公开的标的全称。</p>
@@ -781,7 +804,7 @@ el('thead').addEventListener('click',e=>{
  order=key===picked?-order:picked==='name'?1:-1;key=picked;render({revealSort:true});
  el('thead').querySelector(`[data-sort="${key}"]`)?.focus({preventScroll:true});
 });
-// Independent of the fund filters. Each block retains its publisher's industry labels.
+// The color scale is shared by the on-screen tables and saved image.
 const heatStops=[
  [0,[239,249,246]], [5,[209,239,229]], [10,[160,221,205]],
  [20,[83,188,168]], [30,[21,134,119]], [50,[5,96,85]], [100,[0,55,53]]
@@ -800,24 +823,76 @@ function industryClass(x){
  if(x.sectors.source==='国证行业分布')return '国证行业分类';
  return (x.provider||'其他').replace(/指数$/,'')+'行业分类';
 }
+// Group labels only for display. Original dated releases remain intact in indexData.
+const joinedClass='中证、华证、国证';
+const crosswalk=new Map([
+ ['中证行业分类',new Map()],
+ ['华证行业分类',new Map([['日常消费','主要消费'],['材料','原材料'],['医药医疗','医药卫生'],['医疗保健','医药卫生'],['电信服务','通信服务']])],
+ ['国证行业分类',new Map([['电信业务','通信服务']])]
+]);
+function alignedWeights(x){
+ const classLabel=industryClass(x),mapping=crosswalk.get(classLabel);
+ const weights=new Map(),parts=new Map();
+ for(const [raw,w] of x.sectors?.rows||[]){
+  if(w==null)continue;
+  const name=mapping?.get(raw)??raw;
+  if(!parts.has(name))parts.set(name,[]);
+  parts.get(name).push([raw,w]);
+  const prev=weights.get(name);
+  weights.set(name,prev==null?w:Number((prev+w).toFixed(10)));
+ }
+ return {classLabel,weights,parts};
+}
 function industryTables(groups,profiles){
- const buckets=new Map();
- const preferred=['中证行业分类','恒生行业分类','华证行业分类','国证行业分类'];
+ const buckets=new Map(),preferred=[joinedClass,'恒生行业分类'];
  for(const [group,g] of groups){
-  const x=profiles[group]||{},label=industryClass(x);
+  const x=profiles[group]||{},aligned=alignedWeights(x);
+  const label=crosswalk.has(aligned.classLabel)?joinedClass:aligned.classLabel;
   if(!buckets.has(label))buckets.set(label,{label,rows:[],totals:new Map()});
-  const block=buckets.get(label),weights=new Map(x.sectors?.rows||[]);
-  for(const [name,w] of weights){
-   block.totals.set(name,(block.totals.get(name)||0)+(w??0));
-  }
-  block.rows.push({group,count:g.count,code:x.code||'',provider:x.provider,quote:g.quote,weights,
-   date:x.sectors?.date||'',search:[group,...g.names,x.code,x.otherCode,x.provider].filter(Boolean).map(flat).join('|')});
+  const block=buckets.get(label);
+  for(const [name,w] of aligned.weights)block.totals.set(name,(block.totals.get(name)||0)+w);
+  block.rows.push({group,count:g.count,code:x.code||'',provider:x.provider,quote:g.quote,...aligned,
+   date:x.sectors?.date||'',search:[group,...g.names,x.code,x.otherCode,x.provider,aligned.classLabel].filter(Boolean).map(flat).join('|')});
  }
  const rank=t=>t.label==='暂无行业数据'?Infinity:preferred.includes(t.label)?preferred.indexOf(t.label):preferred.length;
  return [...buckets.values()].sort((a,b)=>rank(a)-rank(b)).map((t,id)=>({
   id,label:t.label,rows:t.rows,sort:'yield',direction:-1,
   fields:[...t.totals].sort((a,b)=>b[1]-a[1]).map(([name])=>name)
  }));
+}
+function industryOptions(){
+ const options=['<option value="">全部行业分类</option>'];
+ const add=(value,name,n)=>{if(n)options.push(`<option value="${esc(value)}">${esc(name)}（${n}）</option>`)};
+ for(const t of industryBlocks){
+  add(t.label,t.label===joinedClass?'三家合并':t.label,t.rows.length);
+  if(t.label===joinedClass)for(const k of crosswalk.keys())add(k,k,t.rows.filter(r=>r.classLabel===k).length);
+ }
+ return options.join('');
+}
+function industryGuide(){
+ const block=industryBlocks.find(t=>t.label===joinedClass);
+ const names=(k,label)=>{
+  const source=new Set();
+  for(const r of block.rows)if(r.classLabel===label)for(const [raw] of r.parts.get(k)||[])source.add(raw);
+  return [...source].sort((a,b)=>Number(b===k)-Number(a===k)||a.localeCompare(b,'zh')).map(esc).join('、')||'—';
+ };
+ const lines=block.fields.map(k=>`<div><b>${esc(k)}</b>${[...crosswalk.keys()].map(label=>`<span>${names(k,label)}</span>`).join('')}</div>`).join('');
+ show(`<h2 id="detailtitle">行业对照</h2>
+ <p class="foot">按本期公开的一级行业名称归并。同一指数在同一列有多项权重时相加，点击指数名称可核对原始明细。</p>
+ <div class="sector-guide"><div><b>表中列名</b><b>中证</b><b>华证</b><b>国证</b></div>${lines}</div>
+ <p class="foot">各机构划分股票的规则有差异。例如，中证将部分传媒业务归入通信服务，国证的电信业务范围较窄。相同列名用于比较大类，未重新划分个股。</p>
+ <p class="foot">新华中诚信红利价值使用国证行业分布。恒生的地产建筑业包含建筑施工，另有综合企业，因此沿用原分类单列。</p>
+ <div class="bottomactions"><button type="button" class="primary" data-dismiss>返回指数</button></div>`);
+}
+function alignmentNote(x){
+ const {weights,parts,classLabel}=alignedWeights(x);
+ if(!crosswalk.has(classLabel))return '';
+ const lines=[];
+ for(const [k,values] of parts)if(values.some(([name])=>name!==k)){
+  const source=values.map(([name,w])=>esc(name)+' '+percent(w)).join(' ＋ ');
+  lines.push(`<div><b>${esc(k)} ${percent(weights.get(k))}</b><span>${source}</span></div>`);
+ }
+ return lines.length?`<div class="sector-note"><strong>指数表中的对应关系</strong>${lines.join('')}</div>`:'';
 }
 function indexCompare(a,b,sort,direction){
  const byName=()=>a.group.localeCompare(b.group,'zh-CN');
@@ -836,9 +911,9 @@ let activeIndexCount=0;
 function isIndexPage(){return location.hash==='#indices'}
 function visibleIndices(){
  const search=flat(el('indexSearch').value),label=el('industrySource').value;
- return industryBlocks.filter(t=>!label||t.label===label).map(t=>{
-  const rows=t.rows.filter(r=>r.search.includes(search)).sort((a,b)=>indexCompare(a,b,t.sort,t.direction));
-  return {...t,rows,dates:weightDates(rows)};
+ return industryBlocks.map(t=>{
+  const rows=t.rows.filter(r=>(!label||label===t.label||label===r.classLabel)&&r.search.includes(search)).sort((a,b)=>indexCompare(a,b,t.sort,t.direction));
+  return {...t,rows,dates:weightDates(rows),caption:label&&crosswalk.has(label)?label.slice(0,2)+' · 统一行业':t.label};
  }).filter(t=>t.rows.length);
 }
 function coverage(rows){
@@ -850,20 +925,25 @@ function heatHeader(t,key,name){
  return `<th scope="col"${active?' class="sorted" aria-sort="'+(t.direction===1?'ascending':'descending')+'"':''}><button type="button" data-field="${esc(key)}" aria-label="按${esc(name)}排序">${esc(name)}${arrow?`<i aria-hidden="true">${arrow}</i>`:''}</button></th>`;
 }
 function heatRow(t,r){
- const meta=[r.code,r.count+' 只基金'].filter(Boolean).join(' · ');
+ const origin=t.label===joinedClass?r.classLabel.slice(0,2):'';
+ const meta=[origin,r.code,r.count+(origin?' 只':' 只基金')].filter(Boolean).join(' · ');
  const cells=t.fields.map(name=>{
   const w=r.weights.get(name);
   if(w==null)return '<td class="unlisted" aria-label="未单列"></td>';
   const {fill,ink}=heatColor(w);
-  return `<td style="background:${fill};color:${ink}" title="${esc(r.group)} · ${esc(name)} ${percent(w)} · ${esc(r.date)}">${percent(w)}</td>`;
+  const parts=r.parts.get(name)||[];
+  const detail=parts.some(([k])=>k!==name)?' · '+parts.map(([k,v])=>k+' '+percent(v)).join(' ＋ '):'';
+  return `<td style="background:${fill};color:${ink}" title="${esc(r.group)} · ${esc(name)} ${percent(w)} · ${esc(r.date)}${esc(detail)}">${percent(w)}</td>`;
  }).join('');
  return `<tr data-group="${esc(r.group)}"><th scope="row"><button type="button" title="${esc(r.group)}${r.date?' · 行业权重 '+esc(r.date):''}"><strong>${esc(r.group)}</strong><small>${esc(meta)}</small></button></th>
   <td class="heat-quote">${r.quote?yieldMarkup(r.quote)+'<small>'+esc(r.quote.date.slice(5))+'</small>':''}</td>${cells}</tr>`;
 }
 function heatBlock(t){
  const n=t.fields.length;
+ const dates=`<span>${esc(t.dates||'点击指数名查看资料')}</span>`;
+ const help=t.label===joinedClass?`<div class="date-block">${dates}<button class="sector-help" type="button">行业对照</button></div>`:dates;
  return `<section class="heat-block" data-table="${t.id}" aria-labelledby="industry-${t.id}">
- <div class="heat-title"><h3 id="industry-${t.id}">${esc(t.label)}<small>${t.rows.length} 个</small></h3><span>${esc(t.dates||'点击指数名查看资料')}</span></div>
+ <div class="heat-title"><h3 id="industry-${t.id}">${esc(t.caption)}<small>${t.rows.length} 个</small></h3>${help}</div>
  <table class="heat-table${n?'':' no-weights'}" style="--cols:${n}" aria-labelledby="industry-${t.id}">
  <thead><tr>${heatHeader(t,'name','指数名称')}${heatHeader(t,'yield','股息率')}${t.fields.map(k=>heatHeader(t,k,k)).join('')}</tr></thead>
  <tbody>${t.rows.map(r=>heatRow(t,r)).join('')}</tbody>
@@ -905,11 +985,11 @@ function initIndexPage(){
   el('indexPanel').hidden=!ix;
   el(ix?'indexLink':'fundLink').setAttribute('aria-current','page');
   el(ix?'fundLink':'indexLink').removeAttribute('aria-current');
-  el('sourceNote').textContent=ix?'行业权重按各指数发布方的分类列示，点击指数名可查看成份股、权重及来源。':source;
+  el('sourceNote').textContent=ix?'中证、华证和国证按行业大类对照，恒生单列。点击指数名可查看原始行业权重、成份股及来源。':source;
   el('riskNote').textContent=ix?'指数股息率不代表基金分红率。':risk;
   if(ix)renderIndices();else render();
  }
- el('industrySource').innerHTML='<option value="">全部行业分类</option>'+industryBlocks.map(t=>`<option value="${esc(t.label)}">${esc(t.label)}（${t.rows.length}）</option>`).join('');
+ el('industrySource').innerHTML=industryOptions();
  el('heatLegend').innerHTML=heatStops.map(([w])=>{
   const {ink,fill}=heatColor(w);
   return `<span style="background:${fill};color:${ink}">${w}%</span>`;
@@ -917,6 +997,7 @@ function initIndexPage(){
  el('indexSearch').oninput=el('industrySource').onchange=()=>renderIndices();
  el('indexReset').onclick=el('clearIndices').onclick=resetIndices;
  el('heatTables').addEventListener('click',e=>{
+  if(e.target.closest('.sector-help'))return industryGuide();
   const button=e.target.closest('button[data-field]');
   if(button){
    const t=industryBlocks[Number(button.closest('.heat-block').dataset.table)],k=button.dataset.field;
@@ -960,7 +1041,7 @@ function indexPicture(){
  for(const t of tables){
   const n=t.fields.length,cw=n?(width-pad*2-label-quote)/n:0;
   const first=pad+label+quote,mid=pad+label+quote/2;
-  txt(pad,y+36,t.label+' · '+t.rows.length+' 个',22,pine,630);
+  txt(pad,y+36,t.caption+' · '+t.rows.length+' 个',22,pine,630);
   txt(width-pad,y+35,t.dates,16,muted,450,'end');
   rect(pad,y+52,width-2*pad,44,'#eaf3ef');
   const head=(x,k,s,anchor='middle')=>{
@@ -974,7 +1055,7 @@ function indexPicture(){
    rect(pad,y,width-2*pad,rh,i%2?'#f8faf9':'#fff');
    rect(pad,y+rh-1,width-2*pad,1,'#e2ebe6');
    txt(pad+12,y+23,r.group,Math.min(18,Math.floor((label-20)/r.group.length)),dark,580);
-   txt(pad+12,y+44,[r.code,r.count+' 只基金',r.date].filter(Boolean).join(' · '),14,muted);
+   txt(pad+12,y+44,[t.label===joinedClass?r.classLabel.slice(0,2):'',r.code,r.count+' 只基金',r.date].filter(Boolean).join(' · '),14,muted);
    if(r.quote){
     txt(mid,y+24,yieldText(r.quote),19,pine,650,'middle',r.quote.estimated);
     txt(mid,y+44,r.quote.date.slice(5),14,muted,400,'middle');
@@ -989,7 +1070,7 @@ function indexPicture(){
   }
   y+=12;
  }
- txt(pad,y+32,'按指数发布方的行业分类分表，指数名称下方标注行业权重日期。指数股息率不代表基金分红率。',16,muted);
+ txt(pad,y+32,'中证、华证及国证按大类归并，分类范围有差异。恒生单列。名称下标注行业权重日期。指数股息率不代表基金分红率。',16,muted);
  parts.push('</g></svg>');
  return {svg:parts.join(''),width,height,name:`指数股息率与行业分布_20261225_${rows.length}个`,notice:`已保存 ${rows.length} 个指数的股息率及行业分布`};
 }
