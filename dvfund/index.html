@@ -10,7 +10,7 @@ permalink: /dvfund/
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="按近半年涨幅、近一年每份分红与最新净值之比、规模和费率比较 223 只红利与高股息指数基金。支持筛选、排序和保存图片。">
+<meta name="description" content="按指数股息率、近半年涨幅、近一年每份分红与最新净值之比、规模和费率比较 223 只红利与高股息指数基金。支持筛选、排序和保存图片。">
 <title>红利与高股息指数基金 · 2026.12.25</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='6' fill='%23006658'/%3E%3Cpath d='M7 20V14 M14 20V10 M21 20V6' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
@@ -41,6 +41,7 @@ td,th{padding:0 clamp(7px,.72vw,15px)}thead th{position:sticky;top:0;z-index:2;b
 thead th:first-child,td:first-child{text-align:center;color:var(--muted);width:42px;padding:0 7px 0 12px;font-size:12px}
 th button{height:41px;width:100%;justify-content:flex-end;gap:4px;font-weight:inherit;color:inherit}
 th button:hover{color:var(--pine)}th button i{font-style:normal;font-family:var(--digit);color:#899993;font-size:12px;font-weight:500}
+td.ix-yield{color:var(--pine2);font-weight:500}
 th.sorted,th.sort-rate{color:var(--pine2);background:#e0eee9}th.sorted button{font-weight:650}th.sorted i{color:var(--pine);font-weight:650}
 tbody tr{--row:#fff}tbody tr:nth-child(even){--row:#fafcfb}tbody tr:hover,tbody tr:focus-within{--row:#edf6f3}
 td{background:var(--row);border-bottom:1px solid #ebefed;height:59px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}td.coin{font-weight:550;color:var(--pine)}td.selected{font-weight:630}td.up,.up{color:var(--hot)}td.down,.down{color:var(--cold)}.na{color:#96a5a8}.name{text-align:left;white-space:normal;min-width:250px;width:27%;padding-block:7px}.name button{text-align:left;justify-content:flex-start}.entity{width:100%;flex-direction:column;align-items:flex-start;white-space:normal;gap:3px}.entity strong{font:600 13.5px/1.42 var(--font);color:#19363f}.entity:hover strong{color:var(--pine);text-decoration:underline;text-decoration-color:#6eaa9f;text-underline-offset:3px}.subline{display:flex;align-items:center;gap:6px;color:#546870;flex-wrap:wrap;font-size:12px;font-weight:400;line-height:1.45}.subline em{font:400 11.5px var(--font);color:#52676e}.subline b,.note{font:500 11px/1.5 var(--font);border-radius:3px;padding:0 4px;background:#e8f1ed;color:var(--pine2)}.subline .note,.note{background:#fbf0dd;color:#845327}.smart{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px}.track{display:inline-flex;align-items:center;width:clamp(30px,4.3vw,78px);background:#deebe7;border-radius:2px;height:6px;overflow:hidden}.track i{height:100%;background:#188473;border-radius:2px}.smart b{min-width:53px;font-weight:620}td.last{padding-right:16px}th.last{padding-right:16px}
@@ -87,6 +88,10 @@ tbody tr{cursor:pointer}
 }
 footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated time{font-family:var(--digit)}.filters select:focus-visible{outline:2px solid var(--pine)}
 #inside>h2:first-child{margin-top:0}
+@media screen and (min-width:761px) and (max-width:980px){
+ .grid td,.grid th{padding-inline:5px}.grid .last{padding-right:8px}
+ .grid th button{gap:2px}.grid thead th{font-size:12px}
+}
 @media screen and (max-width:760px), screen and (max-width:980px) and (max-height:540px) and (pointer:coarse){
  /* Vertical scrolling belongs to the page. Only the two row groups pan horizontally. */
  #result,.grid{overflow:visible}
@@ -137,6 +142,8 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
 #inside .ix-view a{font-size:12px}
 .ix-quotes{display:grid;grid-template-columns:1fr 1fr;background:#f1f6f4;border-radius:9px;margin:12px 0 8px;padding:12px 0}
 .ix-quotes div{padding:0 16px;display:grid;gap:3px}
+.ix-quotes div:only-child{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;gap:2px 10px}
+.ix-quotes div:only-child b{grid-column:2;grid-row:1/3}
 .ix-quotes div+div{border-left:1px solid #cbded8}
 .ix-quotes span,.ix-quotes small,.ix-all summary small{color:#4c6668;font:400 12px/1.5 var(--font)}
 .ix-quotes b{color:var(--pine2);font:630 23px/1.25 var(--digit)}
@@ -209,7 +216,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
    <div id="empty" hidden><strong>没有符合条件的基金</strong><p>可以更换关键词，或清除当前筛选条件。</p><button id="clear2" class="primary">清除筛选</button></div>
   </div>
  </section>
- <footer><span>数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-27 20:28</time></span></footer>
+ <footer><span>数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span>历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-27 20:38</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -219,13 +226,29 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
 <script>
 'use strict';
 
+const indexData=JSON.parse(document.getElementById('indexData').textContent);
+
+// The latest close of this price index can differ from the fund valuation day.
+// ISO dates are parsed at UTC midnight, so this threshold counts calendar days.
+function displayedYield(index){
+  const official=index?.yield, estimate=index?.estimate;
+  if(!Number.isFinite(official?.pct))return null;
+  const gap=(Date.parse(estimate?.date)-Date.parse(official.date))/86400000;
+  const estimated=gap>=2&&Number.isFinite(estimate?.pct);
+  const current=estimated?estimate:official;
+  return {pct:current.pct,date:current.date,estimated};
+}
+function yieldText(q){
+  return q?(q.estimated?'≈':'')+q.pct.toFixed(2)+'%':'';
+}
+
 function shortName(n){
-  return n.replace(/A$/,'').replace(/ETF|联接|指数/g,'').replace(/低波动率?/g,'低波').replace(/中央企业/g,'央企').replace(/国有企业/g,'国企').replace(/高股息投资/g,'高股息').replace(/港股通中国内地企业/g,'港股通内地').replace(/港股通中国央企/g,'港股通央企').replace('东方红中证东方红红利','东方红红利').replace(/标普中国A股/g,'标普A股').replace(/港股通高股息精选/g,'港股通高息精选');
+  return n.replace(/A$/,'').replace(/ETF|联接|指数|发起式/g,'').replace(/低波动率?/g,'低波').replace(/中央企业/g,'央企').replace(/国有企业/g,'国企').replace(/高股息投资/g,'高股息').replace(/港股通中国内地企业/g,'港股通内地').replace(/港股通中国央企/g,'港股通央企').replace('东方红中证东方红红利','东方红红利').replace(/标普中国A股/g,'标普A股').replace(/港股通高股息精选/g,'港股通高息精选');
 }
 
 function reportSVG(list,summary,sortText,scope='size',sortKey='m6',sortOrder=-1){
   const lines=Array.isArray(summary)?summary:[summary];
-  const n=list.length, W=1320, rh=n<=70?53:42, header=168+26*(lines.length-1), foot=106;
+  const n=list.length, W=1414, rh=n<=70?53:42, header=168+26*(lines.length-1), foot=106;
   const H=header+n*rh+foot, dark='#162f39',muted='#4e626e',teal='#006b60',ink='#192f36',light='#e0eee9',tint='#eff6f3';
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const pieces=[`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" style="font-variant-numeric:tabular-nums">`];
@@ -244,16 +267,16 @@ function reportSVG(list,summary,sortText,scope='size',sortKey='m6',sortOrder=-1)
   end(W-33,98,sortText,18,teal,600);
   const headY=header-43;
   rect(27,headY,W-54,43,dark);
-  const colKeys=['name','scale','m1','m3','m6','y1','y2','fee','ytd','rate'];
-  const edges=[203,459,555,649,743,837,931,1025,1111,1199,1293];
+  const specs=columns(), colKeys=specs.map(([k])=>k);
+  const edges=[203,459,555,649,743,837,931,1025,1119,1205,1293,W-27];
+  const right=k=>edges[colKeys.indexOf(k)+1]-(k==='rate'||k==='ytd'?14:10);
   const active=colKeys.indexOf(sortKey), arrow=sortOrder===-1?'↓':'↑';
   const highlight=(y,h,color)=>{if(active>=0)rect(edges[active],y,edges[active+1]-edges[active],h,color)};
   const weight=(k,normal=400)=>sortKey===k?700:normal;
   highlight(headY,43,teal);
   const hd=(x,s,k='',left=false)=>txt(x,headY+28,s+(k===sortKey?' '+arrow:''),k===sortKey?(k==='ytd'?15:16):17,'#ffffff',600,left?'start':'end');
   hd(64,'序');hd(88,'基金代码','',true);hd(213,'基金简称','name',true);
-  const labels=[scope==='total'?'合计/亿':'份额/亿','1月涨幅','3月涨幅','6月涨幅','1年涨幅','2年涨幅','管托费','年内次数','分红率'];
-  [545,639,733,827,921,1015,1101,1185,1280].forEach((x,i)=>hd(x,labels[i],colKeys[i+1]));
+  specs.slice(1).forEach(([k,label])=>hd(right(k),k==='scale'?(scope==='total'?'合计/亿':'份额/亿'):label,k));
   list.forEach((r,i)=>{
     const y=header+i*rh,cy=y+rh/2+6;
     if(i%2===0)rect(27,y,W-54,rh,'#f3f6f6');
@@ -262,17 +285,18 @@ function reportSVG(list,summary,sortText,scope='size',sortKey='m6',sortOrder=-1)
     end(64,cy,i+1,16,i<3?teal:muted,i<3?700:400);
     const short=shortName(r.name);
     txt(88,cy,r.code,17,ink,600);txt(213,cy,short,Math.min(17,235/short.length),ink,weight('name',500));
-    end(545,cy,sz(r),18,ink,weight('scale'));
-    ['m1','m3','m6','y1','y2'].forEach((k,j)=>end(639+j*94,cy,num(r[k]),18,retColor(r[k]),weight(k)));
-    end(1101,cy,num(r.fee),18,ink,weight('fee'));if(r.ytd)end(1185,cy,r.ytd,18,ink,weight('ytd'));
-    if(r.rate>0)end(1280,cy,yp(r.rate),18,teal,weight('rate',500));
+    end(right('scale'),cy,sz(r),18,ink,weight('scale'));
+    if(r.quote)end(right('indexYield'),cy,yieldText(r.quote),18,teal,weight('indexYield',500));
+    ['m1','m3','m6','y1','y2'].forEach(k=>end(right(k),cy,num(r[k]),18,retColor(r[k]),weight(k)));
+    end(right('fee'),cy,num(r.fee),18,ink,weight('fee'));if(r.ytd)end(right('ytd'),cy,r.ytd,18,ink,weight('ytd'));
+    if(r.rate>0)end(right('rate'),cy,yp(r.rate),18,teal,weight('rate',500));
   });
   const bot=header+n*rh;
   rect(27,bot,W-54,1.5,dark);
   const unit=scope==='size'?'所列份额规模':'各类份额合计规模';
-  const note='涨幅及管托费单位为 %，年内次数为本年分红次数，分红率为近一年每份分红合计除以最新单位净值。';
+  const note='股息率为指数值，≈ 表示推算。涨幅及管托费单位为 %。分红率为近一年每份分红合计除以最新单位净值。';
   txt(34,bot+34,unit+'按最新公告列示。'+note,16,muted);
-  txt(34,bot+68,'公开基金数据   ·   分红区间  2025.12.26 — 2026.12.25   ·   '+'无分红记录留空，— 表示不适用或历史不足',16,muted);
+  txt(34,bot+68,'公开基金数据   ·   分红区间  2025.12.26 — 2026.12.25   ·   '+'缺少股息率或无分红记录时留空，— 表示不适用或历史不足',16,muted);
   end(W-34,bot+68,'红利与高股息指数基金',16,teal,600);
   pieces.push('</g></svg>');return {svg:pieces.join(''),width:W,height:H};
 }
@@ -289,12 +313,13 @@ const feeders=new Map(universe.filter(f=>f.link).map(f=>[f.link,f]));
 const indexGroups=new Map();
 for(const r of main){
 
- if(!indexGroups.has(r.group))indexGroups.set(r.group,{count:0,names:new Set()});
+ if(!indexGroups.has(r.group))indexGroups.set(r.group,{count:0,names:new Set(),quote:displayedYield(indexData[r.group])});
  const g=indexGroups.get(r.group);g.count++;g.names.add(r.index);
 }
 for(const r of main){
  const g=indexGroups.get(r.group);
  r.short=shortName(r.name);
+ r.quote=g.quote;
  r.search=[r.name,r.short,r.alias,r.code,r.group,...g.names,r.code==='161907.OF'?'161907.SZ':''].filter(Boolean).map(flat).join('|');
  r.mate=r.kind==='ETF'?feeders.get(r.code):null;
 }
@@ -308,10 +333,11 @@ const scName=()=>getScope()==='size'?'份额':'合计';
 const amountLabel=()=>floor===0?'规模不限':floor===5000?'规模 > 5000 万':'规模 > 1 亿';
 function columns(){
  const nm=['name','基金简称','name'],sz=['scale',scName()+' / 亿','support'],dv=['rate','分红率','coin last'];
- return [nm,sz,['m1','1月涨幅','support'],['m3','3月涨幅','support'],['m6','6月涨幅',''],['y1','1年涨幅','support'],['y2','2年涨幅','minor'],['fee','管托费','minor'],['ytd','年内次数','support'],dv];
+ return [nm,sz,['indexYield','股息率','ix-yield'],['m1','1月涨幅','support'],['m3','3月涨幅','support'],['m6','6月涨幅',''],['y1','1年涨幅','support'],['y2','2年涨幅','minor'],['fee','管托费','minor'],['ytd','年内次数','support'],dv];
 }
 const get=(r,k)=>{
  if(k==='scale')return r[getScope()];
+ if(k==='indexYield')return r.quote?.pct??null;
  return r[k];
 };
 function compare(a,b,k=key,dir=order){
@@ -345,6 +371,10 @@ function namePart(r){
 function cell(r,col){
  let [k,,cls]=col,v=get(r,k),s='';
  if(k==='name')s=namePart(r);
+ else if(k==='indexYield'){
+  const q=r.quote;
+  if(q)s=`<span title="${q.estimated?'推算':'官方'}指数股息率 · ${esc(q.date)}">${yieldText(q)}</span>`;
+ }
  else if(v==null){cls+=' na';s='—'}
  else if(k==='rate')s=v>0?`<span class="smart"><span class="track" aria-hidden="true"><i style="width:${Math.min(100,v*100/11).toFixed(3)}%"></i></span><b>${rate(v)}</b></span>`:'';
  else if(['m1','m3','m6','y1','y2'].includes(k)){s=percent(v);cls+=' '+change(v)}
@@ -393,7 +423,7 @@ function render({revealSort=false}={}){
  const chosen=el('ix').value;
  const group=indexGroups.get(chosen);
  const countFilter=['4','12'].includes(el('dv').value);
- el('tip').textContent=countFilter?'按近一年分红次数筛选，表中次数从年初起算。':group?chosen+'　·　全组 '+group.count+' 只基金':'点击简称查看详情。次数按年内统计，分红率按近一年计算。';
+ el('tip').textContent=countFilter?'按近一年分红次数筛选，表中次数从年初起算。':group?chosen+'　·　全组 '+group.count+' 只基金':'点击简称看详情。≈ 为推算的指数股息率，分红率按近一年计。';
  el('srt').innerHTML=cols.map(([k,s])=>`<option value="${k}">${s}</option>`).join('');
  el('srt').value=key;el('dir').textContent=order===-1?'↓':'↑';
  el('dir').setAttribute('aria-label',order===-1?'当前降序，切换升序':'当前升序，切换降序');
@@ -436,23 +466,22 @@ function sourceLinks(r){
  const list=Object.keys(r.classes).filter(k=>k!==num);
  return `<h3>公开来源</h3><div class="refs">${pairs.map(([l,u])=>safeLink(u,l)).join('')}</div>${list.length?`<p class="foot">合计规模还包含 ${list.map(k=>safeLink('https://q.fund.sohu.com/q/cwzb.php?code='+k,k)).join('、')}</p>`:''}`;
 }
-const indexData = JSON.parse(el('indexData').textContent);
 function indexDetails(group){
  const x = Object.hasOwn(indexData,group) ? indexData[group] : {};
- const y=x.yield, e=x.estimate, h=x.holdings, m=x.members, t=x.top, s=x.sectors;
+ const current=displayedYield(x);
+ const y=current?x.yield:null, e=current?.estimated?x.estimate:null;
+ const h=x.holdings, m=x.members, t=x.top, s=x.sectors;
  const head=`<section class="ix-view" id="ixView" aria-label="跟踪指数资料" tabindex="-1">
  <div class="ix-head"><h3>跟踪指数资料</h3><button type="button" data-jump="detailtitle">返回基金 ↑</button></div>
  <strong class="ix-title">${esc(group)}</strong>
  <div class="ix-meta">${[x.code,x.currency,x.otherCode].filter(Boolean).map(esc).join(' · ')} ${x.site?safeLink(x.site,x.provider):''}</div>`;
  if(!t&&!h&&!m&&!s&&!y)return `${head}<p class="foot">暂未取得可核验的指数成份股、权重、行业分布及股息率。${x.site?'可从上方链接查看指数发布方的资料。':''}</p></section>`;
- const quote=(label,a)=>`<div><span>${label}</span><b>${a?percent(a.pct):'—'}</b><small>${a?esc(a.date):'缺少同期点位'}</small></div>`;
- const movement=e&&e.date!==y.date;
- const quoteNotes=!y?'<p class="foot">暂未查到可核验的官方股息率，无法推算最新值。</p>':
- `<div class="ix-quotes">${quote('官方指数股息率',y)}${quote('推算指数股息率',e)}</div>
- ${movement?`<p class="ix-move">价格指数 ${val(e.start)} → ${val(e.end)} <b class="${change(e.change)}">${e.change>0?'+':''}${percent(e.change)}</b></p>
- <p class="foot">假设股息金额不变，按官方股息率 ÷（1 ＋ 同期价格指数涨幅）推算。</p>`:
- e?'<p class="foot">官方股息率与最近核实的指数收盘日相同，推算值沿用官方值。</p>':'<p class="foot">缺少同一价格指数的可核实点位，暂不推算。</p>'}
- <div class="ix-origin">${safeLink(y.url,y.source||'官方股息率')}${e?.url&&e.url!==y.url?safeLink(e.url,'价格指数行情'):''}</div>`;
+ const quote=(label,a)=>`<div><span>${label}</span><b>${percent(a.pct)}</b><small>${esc(a.date)}</small></div>`;
+ const quoteNotes=!y?'<p class="foot">暂未查到可核验的官方股息率。</p>':
+ `<div class="ix-quotes">${quote('官方指数股息率',y)}${e?quote('推算指数股息率',e):''}</div>
+ ${e?`<p class="ix-move">价格指数 ${val(e.start)} → ${val(e.end)} <b class="${change(e.change)}">${e.change>0?'+':''}${percent(e.change)}</b></p>
+ <p class="foot">假设股息金额不变，按官方股息率 ÷（1 ＋ 同期价格指数涨幅）推算。</p>`:''}
+ <div class="ix-origin">${safeLink(y.url,y.source||'官方股息率来源')}${e?.url&&e.url!==y.url?safeLink(e.url,'价格指数行情'):''}</div>`;
  const source=(data,label)=>`<div class="ix-meta"><span>${esc(data.date)}</span>${safeLink(data.url,label)}</div>`;
  const weights=(data,sector=false)=>{
   const max=Math.max(1,...data.rows.map(r=>r.at(-1)??0));
@@ -526,6 +555,7 @@ function methodology(){
  <p>份额规模只计本行份额的净资产，同一基金各份额按同一报告日相加得到合计规模。新发基金采用成立募集规模或上市公告净资产。两种口径严格超过 5000 万元的分别有 174 只和 189 只。筛选使用未舍入值。</p>
  <h3>指数股息率、成份股与行业</h3>
  <p>指数资料来自中证、恒生、华证、国证及新华等机构的公开披露。每项标明资料日期，行情截至该指数于 2026-12-25 或之前最近可核实的收盘日。指数的成份和权重不采用基金持仓。全量权重和前十大权重可能属于不同报告日。</p>
+ <p>表格的“股息率”指跟踪指数的股息率。官方数据日与该指数最近可核实的交易日相差不足 2 个自然日时，只显示官方值。相差 2 天或以上且可推算时，总表用 ≈ 标明推算值，详情同时列出两者。没有可用点位时保留官方值，没有官方股息率时留空。</p>
  <p>推算指数股息率 ＝ 官方股息率 × 披露日价格指数收盘点位 ÷ 最近收盘点位。两端使用同一价格指数、同一币种，假设股息金额不变，未计入期间调样、除息及派息变化。基金近一年分红率另按基金现金分红计算。</p>
  <p>恒生的行业分布按官方成份股分类和权重汇总，其他行业分布按所列来源披露。国证将近期名单和月末全量权重分列。调入和调出按两期股票代码比较，近期未披露的权重留空。图条按各列表最高权重等比例缩放。</p>
  <h3>同指数基金</h3>
