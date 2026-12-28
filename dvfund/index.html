@@ -358,7 +358,7 @@ footer{flex-wrap:wrap;gap:6px 16px}.updated{white-space:nowrap}footer .updated t
   <div id="heatTables"></div>
   <div id="noIndices" hidden><strong>没有符合条件的指数</strong><button type="button" class="secondary" id="clearIndices">清除筛选</button></div>
  </section>
- <footer><span id="sourceNote">数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span id="riskNote">历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-28 15:43</time></span></footer>
+ <footer><span id="sourceNote">数据来自天天基金、搜狐基金和基金公告，截止 2026 年 12 月 25 日。分红统计期为 2025 年 12 月 26 日至 2026 年 12 月 25 日。</span><span id="riskNote">历史分红率不代表未来收益。</span><span class="updated">页面更新 <time>2026-12-28 15:46</time></span></footer>
 </main>
 <dialog id="details" aria-labelledby="detailtitle"><div class="sheet"><button class="close" aria-label="关闭详情" id="shut"><svg><use href="#close"/></svg></button><div id="inside"></div></div></dialog>
 <div role="status" hidden id="status"></div>
@@ -391,7 +391,7 @@ function yieldMarkup(q){
 }
 
 function shortName(n){
-  return n.replace(/A$/,'').replace(/ETF|联接|指数|发起式/g,'').replace(/低波动率?/g,'低波').replace(/中央企业/g,'央企').replace(/国有企业/g,'国企').replace(/高股息投资/g,'高股息').replace(/港股通中国内地企业/g,'港股通内地').replace(/港股通中国央企/g,'港股通央企').replace('东方红中证东方红红利','东方红红利').replace(/标普中国A股/g,'标普A股').replace(/港股通高股息精选/g,'港股通高息精选');
+  return n.replace(/A$/,'').replace(/ETF|联接|指数|发起式?/g,'').replace(/低波动率?/g,'低波').replace(/中央企业/g,'央企').replace(/国有企业/g,'国企').replace(/高股息投资/g,'高股息').replace(/港股通中国内地企业/g,'港股通内地').replace(/港股通中国央企/g,'港股通央企').replace('东方红中证东方红红利','东方红红利').replace(/标普中国A股/g,'标普A股').replace(/港股通高股息精选/g,'港股通高息精选');
 }
 
 function reportSVG(list,summary,sortText,scope='size',sortKey='m6',sortOrder=-1){
