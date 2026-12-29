@@ -22,7 +22,7 @@
             {% if page == paginator.page %}
                 <span class="active">{{ page }}</span>
             {% elsif page == 1 %}
-                <a href="{{ '/' | relative_url }}">{{ page }}</a>
+                <a href="{{ '/blog/' | relative_url }}">{{ page }}</a>
             {% else %}
                 <a href="{{ site.paginate_path | replace: ':num', page | relative_url }}">{{ page }}</a>
             {% endif %}

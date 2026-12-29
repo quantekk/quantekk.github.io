@@ -1,13 +1,39 @@
 ---
-layout: default
-title: "奇怪的知识｜经济、科技与投资观察"
-description: "记录经济、商业、投资、科技、生物医学与社会观察的个人知识站，也提供在线数独游戏与解题教练。"
+layout: none
+title: Quantekk
 ---
-
-<section class="site-intro" aria-labelledby="site-intro-title">
-    <h2 id="site-intro-title">经济、科技与投资观察</h2>
-    <p>这里是 quantek 的个人知识记录，分享经济、商业、价值投资、科技和生物医学等主题的长期思考。也可以体验<a href="{{ '/sudoku/' | relative_url }}">在线数独游戏与解题教练</a>。</p>
-    <p aria-label="投资工具入口">投资工具：<a href="{{ '/etf/' | relative_url }}">ETF 三因子策略</a>、<a href="{{ '/etf2/' | relative_url }}">MA200+逆波动率</a>、<a href="{{ '/etfhdlv/' | relative_url }}">红利低波策略</a>、<a href="{{ '/etfai/' | relative_url }}">ETF AI Allocation</a>。</p>
-</section>
-
-{% include post_list.html %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantekk</title>
+  {% feed_meta %}
+  <style>
+    body { margin: 0; background: #fafaf7; color: #172e2a; font: 17px/1.5 system-ui, sans-serif; }
+    main { width: min(86%, 30rem); margin: clamp(3rem, 12vh, 9rem) auto 3rem; }
+    h1 { margin: 0 0 1.5rem; font: bold 2.5rem Georgia, serif; letter-spacing: -.04em; }
+    h2 { margin: 2.5rem 0 .4rem; font-size: 1rem; color: #176858; }
+    a { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0;
+        color: inherit; text-decoration: none; border-bottom: 1px solid #d9dfda; }
+    a::after { content: "→"; color: #176858; }
+    a:hover, a:focus-visible { color: #176858; text-decoration: underline; text-underline-offset: .25em; }
+    footer { margin-top: 2.5rem; font-size: .78rem; color: #606f6b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Quantekk</h1>
+    <nav aria-label="站点导航">
+      <a href="/blog/">Blog</a>
+      <a href="/sudoku/">数独</a>
+      <a href="/dvfund/">红利基金数据</a>
+      <h2>ETF 策略</h2>
+      <a href="/etf2/">MA200 + 逆波动率</a>
+      <a href="/etf3/">月末动量与低相关轮动</a>
+      <a href="/etfhdlv/">红利低波</a>
+    </nav>
+    <footer>更新于 2026-12-29 12:37（北京时间）</footer>
+  </main>
+</body>
+</html>
