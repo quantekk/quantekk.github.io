@@ -52,7 +52,7 @@ output{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-variant-nume
 }
 </style></head><body><main>
 <header><h1>可转债平衡</h1>
-<div class="meta"><span>回测区间 2018-01-02 至 2026-12-29</span> <span>更新时间 <time id="published-at">2026-12-30 13:27</time>（北京时间）</span></div></header>
+<div class="meta"><span>回测区间 2018-01-02 至 2026-12-29</span> <span>更新时间 <time id="published-at">2026-12-30 15:29</time>（北京时间）</span></div></header>
 <section class="panel" aria-label="回测指标"><dl><div><dt>累计收益</dt><dd>+195.51%</dd></div><div><dt>年化收益</dt><dd>12.79%</dd></div><div><dt>最大回撤</dt><dd>-12.22%</dd></div><div><dt>夏普比率</dt><dd>1.17</dd></div></dl></section>
 <section class="panel holdings"><h2>最新模拟持仓</h2><p class="meta">2026-12-29 收盘</p>
 <ul><li><div><strong>中证转债平衡</strong><span>931340</span></div><b>0.00%</b></li><li><div><strong>货币 ETF</strong><span>511880</span></div><b>98.84%</b></li><li><div><strong>现金及应收</strong><span></span></div><b>1.16%</b></li></ul></section>
@@ -71,7 +71,14 @@ output{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-variant-nume
   const svg = document.querySelector('svg');
   const output = document.querySelector('output');
   const buttons = document.querySelectorAll('button');
-  let visible = data;
+  // Rebase each NAV independently from the original series on every selection.
+  function periodRows(from) {
+    const rows = data.filter(row => row[0] >= from);
+    const [, strategyStart, benchmarkStart] = rows[0];
+    return rows.map(([date, strategy, reference, ...rest]) =>
+      [date, strategy / strategyStart, reference / benchmarkStart, ...rest]);
+  }
+  let visible = periodRows(data[0][0]);
   let left, width;
   const x = i => left + width * i / Math.max(1,visible.length-1);
   const labels = ['策略净值',benchmark,position,'策略回撤'].filter(Boolean);
@@ -108,7 +115,7 @@ output{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-variant-nume
       }
     }
     const nav = visible.flatMap(r=>[r[1],r[2]]);
-    panel('净值',[1,2],32,position ? h*.46 : h*.60,Math.floor(Math.min(...nav)*10)/10,Math.ceil(Math.max(...nav)*10)/10+.01);
+    panel('净值（区间起点 = 1）',[1,2],32,position ? h*.46 : h*.60,Math.floor(Math.min(...nav)*10)/10,Math.ceil(Math.max(...nav)*10)/10+.01);
     if (position) panel(position,[3],h*.46+45,h*.7,0,1);
     panel('策略回撤',[dd],h*(position ? .7 : .60)+45,h-30,Math.floor(Math.min(-.01,...visible.map(r=>r[dd]))*50)/50,0);
     const n = small ? 2 : 5;
@@ -121,7 +128,7 @@ output{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-variant-nume
   }
   buttons.forEach(button=>button.onclick=()=>{
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    visible=data.filter(r=>r[0]>=button.dataset.from);
+    visible = periodRows(button.dataset.from);
     draw();
   });
   svg.onpointermove=svg.onpointerdown=e=>{
